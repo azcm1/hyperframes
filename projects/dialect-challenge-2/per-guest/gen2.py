@@ -18,7 +18,19 @@ for i,p in enumerate(s2["people"]):
     os.link(B+f"build/s2_{slug}.mp4",D+"/assets/footage.mp4")
     T=round(dur(D+"/assets/footage.mp4")-0.05,2)
     lenA=p["A"][1]-p["A"][0]; b0=p["B"][0]
-    rel=[round(lenA+(t-b0),2) for t in q["items"]]
+    K=[list(p["A"])]; cur=p["B"][0]
+    for a,b in sorted(p.get("cuts",[])):
+        if a>cur: K.append([cur,a])
+        cur=max(cur,b)
+    K.append([cur,p["B"][1]])
+    def mp(t):
+        o=0
+        for a,b in K:
+            if t<a: return round(o,2)
+            if t<=b: return round(o+t-a,2)
+            o+=b-a
+        return round(o,2)
+    rel=[mp(t) for t in q["items"]]
     say=round(max(0.3,p["say"]-p["A"][0]),2)
     tags=[("hf",p["host"],"sa","السعودية",0.2)]+[(f"gf{j}",xy,q["flag"],q["country"],say+0.1*j) for j,xy in enumerate(p["guests"])]
     fl=[];tw=[]
