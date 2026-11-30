@@ -30,7 +30,7 @@ for i,p in enumerate(s2["people"]):
             if t<=b: return round(o+t-a,2)
             o+=b-a
         return round(o,2)
-    rel=[mp(t) for t in q["items"]]
+    rel=[None if t is None else mp(t) for t in q["items"]]
     say=round(max(0.3,p["say"]-p["A"][0]),2)
     tags=[("hf",p["host"],"sa","السعودية",0.2)]+[(f"gf{j}",(g2[0],g2[1]),g2[2],"",round(say+0.1*j,2)) for j,g2 in enumerate(p["guests"])]
     fl=[];tw=[]
@@ -41,7 +41,9 @@ for i,p in enumerate(s2["people"]):
         tw.append(f'tl.fromTo("#{tid}i",{{y:-40,scale:0.3,opacity:0}},{{y:0,scale:1,opacity:1,duration:0.5,ease:"back.out(2)"}},{t0});')
     it=[]
     for k in range(10):
-        s=rel[k]; e=(rel[k+1]-0.12) if k<9 else min(T-0.15,s+8)
+        if rel[k] is None: continue
+        nxt=[r for r in rel[k+1:] if r is not None]
+        s=rel[k]; e=(nxt[0]-0.12) if nxt else min(T-0.15,s+8)
         it.append(f'''    <div id="it{k+1}" class="clip item" data-start="{s}" data-duration="{round(e-s,2)}" data-track-index="{3+k%2}">
       <div class="card" id="c{k+1}">
         <span class="num">{k+1}</span><img src="assets/icons/{k+1}.png" alt="" />
