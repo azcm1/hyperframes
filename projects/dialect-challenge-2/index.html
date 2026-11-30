@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/fonts/cairo-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/fonts/cairo-arabic-900-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/fonts/cairo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/fonts/cairo-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/fonts/cairo-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/fonts/cairo-latin-ext-900-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+0259,U+1E00-1EFF}
+@font-face{font-family:ZH;src:url(assets/fonts/zh-subset.woff2) format("woff2")}
+
+:root{--navy:#101a3c;--ink:#ffffff;--accent:#ffc93c;--blue:#4f86c0;--muted:#5b6478;--card:#ffffff}
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+      #root { position:relative; width:1080px; height:1920px; background:#000; font-family:Cairo, sans-serif; direction:rtl; }
+      #footage { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+      #intro { position:absolute; inset:0; }
+      #ttl { position:absolute; top:176px; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:10px; }
+      #ttl h1 { padding:6px 44px 14px; border-radius:30px; background:var(--accent); color:var(--navy); font-size:96px; font-weight:900; line-height:1.2; box-shadow:0 12px 36px rgba(0,0,0,.35); }
+      #ttl p { padding:6px 30px; border-radius:999px; background:rgba(16,26,60,.86); color:#fff; font-size:46px; font-weight:700; }
+      #grid { position:absolute; left:40px; right:40px; top:880px; padding:26px 22px; border-radius:40px; background:#fff; display:grid; grid-template-columns:repeat(5,1fr); gap:18px 10px; direction:ltr; box-shadow:0 18px 48px rgba(0,0,0,.35); }
+      .g { position:relative; height:180px; display:flex; align-items:center; justify-content:center; }
+      .g img { max-width:150px; max-height:140px; object-fit:contain; margin-top:20px; }
+      .g span { position:absolute; top:-4px; left:50%; margin-left:-26px; width:52px; height:52px; border-radius:50%; background:var(--blue); color:#fff; font-size:32px; font-weight:900; display:flex; align-items:center; justify-content:center; z-index:1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="447.07" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" src="assets/cut.mp4" data-start="0" data-duration="447.07" data-track-index="0" data-has-audio="true" playsinline></video>
+      <div id="intro" class="clip" data-start="0" data-duration="3.4" data-track-index="1" data-track-kind="graphics">
+        <div id="ttl"><h1 id="ttlh">تحدّي اللهجات</h1><p id="ttlp">١٠ أشياء · كيف تسمّونها؟</p></div>
+        <div id="grid"><div class="g"><span>١</span><img src="assets/icons/1.png" alt="" /></div><div class="g"><span>٢</span><img src="assets/icons/2.png" alt="" /></div><div class="g"><span>٣</span><img src="assets/icons/3.png" alt="" /></div><div class="g"><span>٤</span><img src="assets/icons/4.png" alt="" /></div><div class="g"><span>٥</span><img src="assets/icons/5.png" alt="" /></div><div class="g"><span>٦</span><img src="assets/icons/6.png" alt="" /></div><div class="g"><span>٧</span><img src="assets/icons/7.png" alt="" /></div><div class="g"><span>٨</span><img src="assets/icons/8.png" alt="" /></div><div class="g"><span>٩</span><img src="assets/icons/9.png" alt="" /></div><div class="g"><span>١٠</span><img src="assets/icons/10.png" alt="" /></div></div>
+      </div>
+      <div id="p1" data-composition-id="p1" data-composition-src="compositions/p1.html" data-start="0" data-duration="60.833" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="p2" data-composition-id="p2" data-composition-src="compositions/p2.html" data-start="60.833" data-duration="81.833" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="p3" data-composition-id="p3" data-composition-src="compositions/p3.html" data-start="142.667" data-duration="88.268" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="p4" data-composition-id="p4" data-composition-src="compositions/p4.html" data-start="230.935" data-duration="94.733" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="p5" data-composition-id="p5" data-composition-src="compositions/p5.html" data-start="325.668" data-duration="121.402" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ttlh", { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0);
+      tl.fromTo("#ttlp", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.2);
+      tl.fromTo("#grid", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.15);
+      tl.fromTo(".g", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.07 }, 0.3);
+      tl.to(["#ttl", "#grid"], { opacity: 0, y: -30, duration: 0.3, ease: "power2.in" }, 3.08);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
