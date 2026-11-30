@@ -16,17 +16,10 @@
     .flag { width:225px; height:150px; border-radius:18px; object-fit:cover; box-shadow:0 0 0 7px #fff, 0 12px 28px rgba(0,0,0,.4); }
     .tname { margin-top:16px; padding:0 22px; border-radius:999px; background:rgba(16,26,60,.88); color:#fff; font-size:38px; font-weight:900; line-height:1.4; }
     .tip { width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:16px solid #fff; margin-top:7px; }
-    .item { position:absolute; left:48px; right:48px; top:1000px; height:310px; }
-    .card { position:absolute; inset:0; display:flex; align-items:center; gap:30px; padding:22px 30px; background:var(--card); border-radius:40px; opacity:0; box-shadow:0 18px 48px rgba(0,0,0,.35); }
-    .pic { position:relative; flex:0 0 250px; height:250px; border-radius:30px; background:#eef3fa; display:flex; align-items:center; justify-content:center; }
-    .pic img { max-width:200px; max-height:200px; object-fit:contain; }
-    .num { position:absolute; top:-18px; right:-18px; width:76px; height:76px; border-radius:50%; background:var(--blue); color:#fff; font-size:44px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 6px #fff; }
-    .txt { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; }
-    .word { color:var(--navy); font-size:92px; font-weight:900; line-height:1.15; transform-origin:right center; white-space:nowrap; opacity:0; }
-    .orig { color:var(--muted); font-size:44px; font-weight:700; line-height:1.1; direction:ltr; }
-    .orig.zh { font-family:ZH, sans-serif; font-size:52px; }
-    .ours { margin-top:8px; padding:4px 22px; border-radius:999px; background:var(--accent); color:var(--navy); font-size:36px; font-weight:700; }
-    .ours b { font-weight:900; }
+    .item { position:absolute; left:300px; top:880px; width:480px; height:440px; }
+    .card { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:48px; opacity:0; box-shadow:0 18px 48px rgba(0,0,0,.35); }
+    .card img { width:390px; height:370px; object-fit:contain; }
+    .num { position:absolute; top:-30px; right:-30px; width:110px; height:110px; border-radius:50%; background:var(--blue); color:#fff; font-size:64px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 8px #fff; font-family:Cairo, sans-serif; direction:ltr; }
   </style>
   <div id="root" data-composition-id="guest" data-width="1080" data-height="1920" data-layout-allow-overlap>
     <div id="hf" class="clip tag" data-start="0.2" data-duration="77.58" data-track-index="1" style="left:160px; top:220px;">
@@ -37,62 +30,52 @@
     </div>
     <div id="it1" class="clip item" data-start="3.6" data-duration="5.38" data-track-index="3">
       <div class="card" id="c1">
-        <div class="pic"><span class="num">١</span><img src="assets/icons/1.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w1">جوتي</div><div class="ours">وإحنا نقول: <b>جزمة</b></div></div>
+        <span class="num">1</span><img src="assets/icons/1.png" alt="" />
       </div>
     </div>
     <div id="it2" class="clip item" data-start="9.1" data-duration="5.38" data-track-index="4">
       <div class="card" id="c2">
-        <div class="pic"><span class="num">٢</span><img src="assets/icons/2.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w2">نعال</div><div class="ours">وإحنا نقول: <b>نعال</b></div></div>
+        <span class="num">2</span><img src="assets/icons/2.png" alt="" />
       </div>
     </div>
     <div id="it3" class="clip item" data-start="14.6" data-duration="5.28" data-track-index="3">
       <div class="card" id="c3">
-        <div class="pic"><span class="num">٣</span><img src="assets/icons/3.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w3">بنطلون</div><div class="ours">وإحنا نقول: <b>بنطلون</b></div></div>
+        <span class="num">3</span><img src="assets/icons/3.png" alt="" />
       </div>
     </div>
     <div id="it4" class="clip item" data-start="20.0" data-duration="7.18" data-track-index="4">
       <div class="card" id="c4">
-        <div class="pic"><span class="num">٤</span><img src="assets/icons/4.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w4">دلاغات</div><div class="ours">وإحنا نقول: <b>شرابات</b></div></div>
+        <span class="num">4</span><img src="assets/icons/4.png" alt="" />
       </div>
     </div>
     <div id="it5" class="clip item" data-start="27.3" data-duration="10.68" data-track-index="3">
       <div class="card" id="c5">
-        <div class="pic"><span class="num">٥</span><img src="assets/icons/5.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w5">نظارة</div><div class="ours">وإحنا نقول: <b>نظارة</b></div></div>
+        <span class="num">5</span><img src="assets/icons/5.png" alt="" />
       </div>
     </div>
     <div id="it6" class="clip item" data-start="38.1" data-duration="9.08" data-track-index="4">
       <div class="card" id="c6">
-        <div class="pic"><span class="num">٦</span><img src="assets/icons/6.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w6">كبوس</div><div class="ours">وإحنا نقول: <b>طاقية</b></div></div>
+        <span class="num">6</span><img src="assets/icons/6.png" alt="" />
       </div>
     </div>
     <div id="it7" class="clip item" data-start="47.3" data-duration="13.68" data-track-index="3">
       <div class="card" id="c7">
-        <div class="pic"><span class="num">٧</span><img src="assets/icons/7.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w7">جنطة</div><div class="ours">وإحنا نقول: <b>شنطة</b></div></div>
+        <span class="num">7</span><img src="assets/icons/7.png" alt="" />
       </div>
     </div>
     <div id="it8" class="clip item" data-start="61.1" data-duration="3.68" data-track-index="4">
       <div class="card" id="c8">
-        <div class="pic"><span class="num">٨</span><img src="assets/icons/8.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w8">ساعة</div><div class="ours">وإحنا نقول: <b>ساعة</b></div></div>
+        <span class="num">8</span><img src="assets/icons/8.png" alt="" />
       </div>
     </div>
     <div id="it9" class="clip item" data-start="64.9" data-duration="4.18" data-track-index="3">
       <div class="card" id="c9">
-        <div class="pic"><span class="num">٩</span><img src="assets/icons/9.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w9">جاكيت</div><div class="ours">وإحنا نقول: <b>جاكيت</b></div></div>
+        <span class="num">9</span><img src="assets/icons/9.png" alt="" />
       </div>
     </div>
     <div id="it10" class="clip item" data-start="69.2" data-duration="8.0" data-track-index="4">
       <div class="card" id="c10">
-        <div class="pic"><span class="num">١٠</span><img src="assets/icons/10.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w10">نفنوف</div><div class="ours">وإحنا نقول: <b>فستان</b></div></div>
+        <span class="num">10</span><img src="assets/icons/10.png" alt="" />
       </div>
     </div>
   </div>
@@ -100,35 +83,25 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#hfi",{y:-40,scale:0.3,opacity:0},{y:0,scale:1,opacity:1,duration:0.5,ease:"back.out(2)"},0.2);
     tl.fromTo("#gf0i",{y:-40,scale:0.3,opacity:0},{y:0,scale:1,opacity:1,duration:0.5,ease:"back.out(2)"},1.89);
-    tl.fromTo("#c1",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},3.6);
-    tl.fromTo("#w1",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},4.45);
+    tl.fromTo("#c1",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},3.6);
     tl.to("#c1",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},8.74);
-    tl.fromTo("#c2",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},9.1);
-    tl.fromTo("#w2",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},9.95);
+    tl.fromTo("#c2",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},9.1);
     tl.to("#c2",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},14.24);
-    tl.fromTo("#c3",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},14.6);
-    tl.fromTo("#w3",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},15.45);
+    tl.fromTo("#c3",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},14.6);
     tl.to("#c3",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},19.64);
-    tl.fromTo("#c4",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},20.0);
-    tl.fromTo("#w4",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},20.85);
+    tl.fromTo("#c4",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},20.0);
     tl.to("#c4",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},26.94);
-    tl.fromTo("#c5",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},27.3);
-    tl.fromTo("#w5",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},28.15);
+    tl.fromTo("#c5",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},27.3);
     tl.to("#c5",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},37.74);
-    tl.fromTo("#c6",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},38.1);
-    tl.fromTo("#w6",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},38.95);
+    tl.fromTo("#c6",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},38.1);
     tl.to("#c6",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},46.94);
-    tl.fromTo("#c7",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},47.3);
-    tl.fromTo("#w7",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},48.15);
+    tl.fromTo("#c7",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},47.3);
     tl.to("#c7",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},60.74);
-    tl.fromTo("#c8",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},61.1);
-    tl.fromTo("#w8",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},61.95);
+    tl.fromTo("#c8",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},61.1);
     tl.to("#c8",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},64.54);
-    tl.fromTo("#c9",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},64.9);
-    tl.fromTo("#w9",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},65.75);
+    tl.fromTo("#c9",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},64.9);
     tl.to("#c9",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},68.84);
-    tl.fromTo("#c10",{y:70,opacity:0,scale:0.94},{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"},69.2);
-    tl.fromTo("#w10",{scale:0.55,opacity:0},{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"},70.05);
+    tl.fromTo("#c10",{y:60,opacity:0,scale:0.6},{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"},69.2);
     tl.to("#c10",{opacity:0,y:-24,duration:0.22,ease:"power2.in"},76.96);
     window.__timelines["guest"] = tl;
   </script>

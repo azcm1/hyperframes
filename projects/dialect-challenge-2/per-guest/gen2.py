@@ -35,12 +35,10 @@ for i,p in enumerate(s2["people"]):
         ol=f'<div class="orig{zh}">{orig}</div>' if orig else ""
         it.append(f'''    <div id="it{k+1}" class="clip item" data-start="{s}" data-duration="{round(e-s,2)}" data-track-index="{3+k%2}">
       <div class="card" id="c{k+1}">
-        <div class="pic"><span class="num">{an(k+1)}</span><img src="assets/icons/{k+1}.png" alt="" /></div>
-        <div class="txt"><div class="word" id="w{k+1}">{q["ar"][k]}</div>{ol}<div class="ours">وإحنا نقول: <b>{HOST[k]}</b></div></div>
+        <span class="num">{k+1}</span><img src="assets/icons/{k+1}.png" alt="" />
       </div>
     </div>''')
-        tw.append(f'tl.fromTo("#c{k+1}",{{y:70,opacity:0,scale:0.94}},{{y:0,opacity:1,scale:1,duration:0.38,ease:"power3.out"}},{s});')
-        tw.append(f'tl.fromTo("#w{k+1}",{{scale:0.55,opacity:0}},{{scale:1,opacity:1,duration:0.42,ease:"back.out(2.2)"}},{round(s+0.85,2)});')
+        tw.append(f'tl.fromTo("#c{k+1}",{{y:60,opacity:0,scale:0.6}},{{y:0,opacity:1,scale:1,duration:0.45,ease:"back.out(1.8)"}},{s});')
         tw.append(f'tl.to("#c{k+1}",{{opacity:0,y:-24,duration:0.22,ease:"power2.in"}},{round(e-0.24,2)});')
     comp=f'''<template>
   <style>
@@ -52,17 +50,10 @@ for i,p in enumerate(s2["people"]):
     .flag {{ width:225px; height:150px; border-radius:18px; object-fit:cover; box-shadow:0 0 0 7px #fff, 0 12px 28px rgba(0,0,0,.4); }}
     .tname {{ margin-top:16px; padding:0 22px; border-radius:999px; background:rgba(16,26,60,.88); color:#fff; font-size:38px; font-weight:900; line-height:1.4; }}
     .tip {{ width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:16px solid #fff; margin-top:7px; }}
-    .item {{ position:absolute; left:48px; right:48px; top:1000px; height:310px; }}
-    .card {{ position:absolute; inset:0; display:flex; align-items:center; gap:30px; padding:22px 30px; background:var(--card); border-radius:40px; opacity:0; box-shadow:0 18px 48px rgba(0,0,0,.35); }}
-    .pic {{ position:relative; flex:0 0 250px; height:250px; border-radius:30px; background:#eef3fa; display:flex; align-items:center; justify-content:center; }}
-    .pic img {{ max-width:200px; max-height:200px; object-fit:contain; }}
-    .num {{ position:absolute; top:-18px; right:-18px; width:76px; height:76px; border-radius:50%; background:var(--blue); color:#fff; font-size:44px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 6px #fff; }}
-    .txt {{ flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0; }}
-    .word {{ color:var(--navy); font-size:92px; font-weight:900; line-height:1.15; transform-origin:right center; white-space:nowrap; opacity:0; }}
-    .orig {{ color:var(--muted); font-size:44px; font-weight:700; line-height:1.1; direction:ltr; }}
-    .orig.zh {{ font-family:ZH, sans-serif; font-size:52px; }}
-    .ours {{ margin-top:8px; padding:4px 22px; border-radius:999px; background:var(--accent); color:var(--navy); font-size:36px; font-weight:700; }}
-    .ours b {{ font-weight:900; }}
+    .item {{ position:absolute; left:300px; top:880px; width:480px; height:440px; }}
+    .card {{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:48px; opacity:0; box-shadow:0 18px 48px rgba(0,0,0,.35); }}
+    .card img {{ width:390px; height:370px; object-fit:contain; }}
+    .num {{ position:absolute; top:-30px; right:-30px; width:110px; height:110px; border-radius:50%; background:var(--blue); color:#fff; font-size:64px; font-weight:900; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 8px #fff; font-family:Cairo, sans-serif; direction:ltr; }}
   </style>
   <div id="root" data-composition-id="guest" data-width="1080" data-height="1920" data-layout-allow-overlap>
 {chr(10).join(fl)}
