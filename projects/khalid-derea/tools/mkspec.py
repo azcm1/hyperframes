@@ -127,25 +127,17 @@ V.append(dict(slug="6-milk", title="كم حليب في الصورة؟", box="mil
 ]))
 
 # 7 — when was Khalid Al Derea founded: wrong guesses fast, the right ones briefly, then the company speaks
-V.append(dict(slug="7-founded", title="متى تأسست شركة خالد الدرع؟", noTitleFrom="0266", segs=[
+V.append(dict(slug="7-founded", title="متى تأسست شركة خالد الدرع؟", noTitle=True, segs=[
     q("0256", 73.2, 76.4, "متى تأسست شركة خالد الدرع؟", exact=True),
     seg("0257", 120.75, 122.95, "ست سنوات", exact=True),
     seg("0256", 83.3, 84.75, "٢٠١٠", exact=True),
     seg("0254", 76.5, 77.4, "٢٠٠٤", exact=True),
-    seg("0260", 67.35, 69.95, "١٩٧٨", exact=True),
-    # she is told to look behind her, reads it off the wall, and wins
-    seg("0260", 73.8, 74.8, "شوفي ورا هناك", host=True, exact=True),
-    seg("0260", 80.6, 82.1, "١٩٩٢", exact=True),
-    seg("0260", 83.15, 86.0, "١٩٩٢! ألف ألف مبروك، الله يعطيك العافية", host=True, exact=True),
     # the older lady looks at the sign: "you want me to cheat?"
     seg("0257", 124.7, 130.65, "طيب تبيني أغش؟… بالميلادي؟ ألف وتسعمية واثنين وتسعين", exact=True),
     seg("0259", 55.4, 59.5, "أتوقع ألف وتسعمية واثنين وتسعين. ما شاء الله عليك، صح", exact=True),
     seg("0258", 56.0, 57.95, "١٩٩٢", exact=True),
-    seg("0265", 59.0, 60.4, "١٩٩٢", exact=True),
     seg("0262", 57.9, 59.85, "١٩٩٢", exact=True),
     seg("0262", 64.95, 68.3, "ألف ألف مبروك، تفضل يا حبيبي هذي هدية مقدمة من عندنا", host=True, exact=True),
-    seg("0261", 54.0, 55.9, "١٩٩٢", exact=True),
-    seg("0261", 57.55, 61.25, "ألف ألف مبروك، الله يعطيك العافية، تفضلي هذي هدية مقدمة منا", host=True, exact=True),
     # Bin Qasim looks for where it is written, then asks for his prize
     seg("0267", 96.9, 105.85, "إيه وينها فيه؟ ١٩٩٢. متأكد؟ إيه. وين قريتها؟ كل إني عارف هذي الميلادي. ١٩٩٢", exact=True),
     seg("0267", 105.85, 110.75, "يا سلام! الله يعطيك العافية. بس كذا؟ هدايا جاي؟ وين الهدية؟", exact=True),

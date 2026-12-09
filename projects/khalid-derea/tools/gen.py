@@ -182,6 +182,8 @@ def build(v):
         cur = s["t1"]
     if F - cur > 0.3:
         spans.append((cur, F))
+    if v.get("noTitle"):  # the host asks the question on camera; no pill
+        spans = []
     if v.get("noTitleFrom"):  # no question pill once this clip starts (the company's closing words)
         stop = next(s["t0"] for s in segs if s["c"] == v["noTitleFrom"])
         spans = [(a, min(b, stop)) for a, b in spans if a < stop - 0.3]
