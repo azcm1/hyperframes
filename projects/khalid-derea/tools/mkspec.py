@@ -47,7 +47,7 @@ V.append(dict(slug="2-supermarket", title="وش أول شي تاخذه بالس�
 ]))
 
 # 3 — team tea or team coffee, with a live score
-V.append(dict(slug="3-tea-coffee", title="شاهي ولا قهوة؟", panel="teacoffee", scoreX={"tea": 830, "coffee": 250}, cta="وانت من أي فريق؟ شاهي ولا قهوة؟",
+V.append(dict(slug="3-tea-coffee", title="شاهي ولا قهوة؟", box="teacoffee", boxTop=1340, vs=[400, 135], scoreX={"tea": 601, "coffee": 199}, cta="وانت من أي فريق؟ شاهي ولا قهوة؟",
               score=[[TEA, "شاهي", "#8b1e1e", "#fff5e4"], [COF, "قهوة", "#f5e1b0", "#3a2015"]], segs=[
     seg("0267", 28.6, 31.2, "انت من أي فريق؟ فريق الشاهي أو فريق القهوة؟", host=True),
     seg("0267", 31.2, 36.85, "والله أنا بينهم ترى. لا، اختار واحد! والله إني بينهم. واحد بس! والله بعد الغدا لازم شاهي", vote=TEA, voteAt=35.6),
@@ -68,7 +68,7 @@ V.append(dict(slug="3-tea-coffee", title="شاهي ولا قهوة؟", panel="te
 ]))
 
 # 4 — how many grains of rice
-V.append(dict(slug="4-rice", title="كم حبة رز بالصورة؟", panel="rice", cta="وانت كم عدّيت؟ اكتب جوابك بالتعليقات", segs=[
+V.append(dict(slug="4-rice", title="كم حبة رز بالصورة؟", box="rice", boxTop=1180, cta="وانت كم عدّيت؟ اكتب جوابك بالتعليقات", segs=[
     seg("0267", 44.3, 46.6, "طيب كم حبة رز في هذي الصورة؟", host=True),
     seg("0257", 55.35, 62.5, "يا ويه يا ولدي! الرز منثور وخيره كثير. بقول لك فوق المليون", big="+1,000,000", bigAt=60.8),
     seg("0260", 22.8, 25.45, "٣٥… ٣٥", big="35"),
@@ -84,7 +84,7 @@ V.append(dict(slug="4-rice", title="كم حبة رز بالصورة؟", panel="r
 ]))
 
 # 5 — spot the difference
-V.append(dict(slug="5-differences", title="وش الفرق بين الصورتين؟", panel="diff", cta="كم فرق لقيت انت؟", segs=[
+V.append(dict(slug="5-differences", title="وش الفرق بين الصورتين؟", box="diff", boxTop=1370, vs=[400, 157], cta="كم فرق لقيت انت؟", segs=[
     seg("0267", 53.75, 55.9, "وش الاختلاف بين الصورتين؟", host=True),
     seg("0263", 26.6, 31.3, "القمر أو الشمس، هذي. القمر أو الشمس؟ القمر"),
     seg("0264", 35.6, 36.4, "القمر"),
@@ -100,7 +100,7 @@ V.append(dict(slug="5-differences", title="وش الفرق بين الصورتي
 ]))
 
 # 6 — how many milks
-V.append(dict(slug="6-milk", title="كم حليب في الصورة؟", panel="milk", cta="وانت كم حليب لقيت؟", segs=[
+V.append(dict(slug="6-milk", title="كم حليب في الصورة؟", box="milk", boxTop=1090, cta="وانت كم حليب لقيت؟", segs=[
     seg("0267", 75.25, 77.0, "كم في حليب بهذي الصورة؟", host=True),
     seg("0257", 98.0, 110.2, "ما شاء الله تبارك الله… حليب حليب حليب حليب… خلصنا يلا عطينا رقم! ١٥", big="15", bigAt=108.6, maxw=3),
     seg("0262", 40.5, 42.7, "واحد. متأكد؟", big="1", bigAt=40.6),

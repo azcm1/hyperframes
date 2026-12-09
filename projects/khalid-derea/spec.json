@@ -190,10 +190,12 @@
     {
       "slug": "3-tea-coffee",
       "title": "شاهي ولا قهوة؟",
-      "panel": "teacoffee",
+      "box": "teacoffee",
+      "boxTop": 1340,
+      "vs": [400, 135],
       "scoreX": {
-        "tea": 830,
-        "coffee": 250
+        "tea": 601,
+        "coffee": 199
       },
       "cta": "وانت من أي فريق؟ شاهي ولا قهوة؟",
       "score": [
@@ -331,7 +333,8 @@
     {
       "slug": "4-rice",
       "title": "كم حبة رز بالصورة؟",
-      "panel": "rice",
+      "box": "rice",
+      "boxTop": 1180,
       "cta": "وانت كم عدّيت؟ اكتب جوابك بالتعليقات",
       "segs": [
         {
@@ -427,7 +430,9 @@
     {
       "slug": "5-differences",
       "title": "وش الفرق بين الصورتين؟",
-      "panel": "diff",
+      "box": "diff",
+      "boxTop": 1370,
+      "vs": [400, 157],
       "cta": "كم فرق لقيت انت؟",
       "segs": [
         {
@@ -509,7 +514,8 @@
     {
       "slug": "6-milk",
       "title": "كم حليب في الصورة؟",
-      "panel": "milk",
+      "box": "milk",
+      "boxTop": 1090,
       "cta": "وانت كم حليب لقيت؟",
       "segs": [
         {

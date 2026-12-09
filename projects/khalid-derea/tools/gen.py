@@ -128,9 +128,13 @@ def build(v):
     shutil.copytree(K + "base/assets", D + "/assets")
     if v.get("card"):
         shutil.copy(K + f"cards/{v['card']}.png", D + "/assets/card.png")
-    PANEL = v.get("panel")  # challenge picture stays up for the whole video, interviews below it
-    if PANEL:
-        shutil.copy(K + f"cards/panel_{PANEL}.png", D + "/assets/panel.png")
+    PANEL = None
+    BOX = v.get("box")  # challenge picture in a white box over the lower middle, for the whole video
+    if BOX:
+        shutil.copy(K + f"cards/box_{BOX}.png", D + "/assets/box.png")
+        from PIL import Image
+        BW, BH = Image.open(K + f"cards/box_{BOX}.png").size
+        BX, BY = (1080 - BW) // 2, v["boxTop"]
 
     # ---- footage: cut + concat
     parts, t, segs = [], 0.0, []
@@ -158,10 +162,13 @@ def build(v):
         tw.append(f'tl.fromTo("#cardi{i}", {{opacity:0, scale:1.08}}, {{opacity:1, scale:1, duration:0.3, ease:"power3.out"}}, {a});')
         tw.append(f'tl.to("#cardi{i}", {{scale:1.035, duration:{round(b - a - 0.5, 2)}, ease:"none"}}, {a + 0.3});')
         tw.append(f'tl.to("#cardi{i}", {{opacity:0, scale:0.94, duration:0.18, ease:"power2.in"}}, {round(b - 0.2, 2)});')
-    if PANEL:
-        els.append(f'''    <div id="panel" class="clip pnw" data-start="0" data-duration="{F}" data-track-index="2">
-      <img id="pnl" class="pnl" src="assets/panel.png" alt="" />
+    if BOX:
+        vs = v.get("vs")
+        vsel = f'<div class="vs3" style="left:{vs[0] - 24}px; top:{vs[1] - 24}px;">vs</div>' if vs else ""
+        els.append(f'''    <div id="box" class="clip bxw" data-start="0" data-duration="{F}" data-track-index="2" data-layout-allow-safe-zone style="left:{BX}px; top:{BY}px; width:{BW}px; height:{BH}px;">
+      <div id="bxi" class="bxi"><img class="bxim" src="assets/box.png" alt="" />{vsel}</div>
     </div>''')
+        tw.append('tl.fromTo("#bxi", {opacity:0, scale:0.7, y:60}, {opacity:1, scale:1, y:0, duration:0.45, ease:"back.out(1.7)"}, 0.25);')
     # title pill: visible over footage whenever no card is up
     spans, cur = [], 0.0
     for s in cardsegs:
@@ -175,7 +182,7 @@ def build(v):
     for i, (a, b) in enumerate(spans):
         a, b = round(a, 2), round(b, 2)
         els.append(f'''    <div id="ttl{i}" class="clip ttlw" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="3">
-      <div id="ttli{i}" class="ttl"><span class="tq">{html.escape(v["title"])}</span></div>
+      <div id="ttli{i}" class="ttl" data-layout-allow-safe-zone><span class="tq">{html.escape(v["title"])}</span></div>
     </div>''')
         if a == 0:
             tw.append(f'tl.set("#ttli{i}", {{opacity:1}}, 0);')
@@ -207,7 +214,7 @@ def build(v):
         tw.append(f'tl.to("#rvi{i}", {{opacity:0, duration:0.15}}, {round(b - 0.16, 2)});')
     # big guess badge (number answers)
     for i, s in enumerate(segs):
-        if not s.get("big") or PANEL:
+        if not s.get("big") or BOX:
             continue
         a = round(s["t0"] + max(0.0, s.get("bigAt", s["a"] + 0.2) - s["a"]), 2)
         b = round(s["t1"], 2)
@@ -244,15 +251,15 @@ def build(v):
                 tw.append(f'tl.set("#sc_{key}{c}", {{opacity:1}}, {t});')
                 tw.append(f'tl.set("#sp_{key}", {{scale:1.18}}, {t});')
                 tw.append(f'tl.to("#sp_{key}", {{scale:1, duration:0.4, ease:"back.out(3)"}}, {round(t + 0.01, 2)});')
-        if PANEL:
+        if BOX:
             cols = []
             for key, label, bgc, fgc in teams:
                 n = sum(1 for _, k in votes if k == key)
                 digits = "".join(f'<b id="sc_{key}{j}" class="scd2">{"".join(AR[int(c)] for c in str(j))}</b>' for j in range(n + 1))
                 x = v["scoreX"][key]
-                cols.append(f'<div id="sp_{key}" class="sc2" style="left:{x - 110}px;">{digits}</div>')
-            els.append(f'''    <div id="score" class="clip scw2" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="4" data-layout-allow-safe-zone>
-      <div id="scin" class="scin2">{''.join(cols)}<i class="vs2">ضد</i></div>
+                cols.append(f'<div id="sp_{key}" class="sc3" style="left:{x - 38}px; top:{BH - 84}px;">{digits}</div>')
+            els.append(f'''    <div id="score" class="clip scw3" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="4" data-layout-allow-safe-zone style="left:{BX}px; top:{BY}px; width:{BW}px; height:{BH}px;">
+      <div id="scin" class="scin2">{''.join(cols)}</div>
     </div>''')
             tw.append(f'tl.fromTo("#scin", {{opacity:0}}, {{opacity:1, duration:0.3}}, {a});')
         else:
@@ -279,8 +286,8 @@ def build(v):
     #root {{ position:absolute; inset:0; font-family:Cairo, sans-serif; direction:rtl; {VARS} }}
     .cardw {{ position:absolute; inset:0; overflow:hidden; background:var(--green); }}
     .cardi {{ position:absolute; inset:0; width:1080px; height:1920px; opacity:0; }}
-    .ttlw {{ position:absolute; left:120px; top:300px; width:768px; text-align:center; }}
-    .ttl {{ display:inline-block; max-width:768px; padding:10px 36px 20px; border-radius:36px; background:var(--green); box-shadow:0 0 0 6px var(--cream), 0 16px 40px rgba(0,0,0,.35); opacity:0; }}
+    .ttlw {{ position:absolute; left:100px; top:150px; width:800px; text-align:center; }}
+    .ttl {{ display:inline-block; max-width:800px; padding:8px 46px 18px; border-radius:999px; background:var(--green); box-shadow:0 0 0 6px var(--gold), 0 16px 40px rgba(0,0,0,.35); opacity:0; }}
     .ttl {{ text-wrap:balance; }}
     .tq {{ color:var(--cream); font-weight:900; font-size:{v.get("titleSize", 58)}px; line-height:1.35; }}
     .nmw {{ position:absolute; width:400px; text-align:center; }}
@@ -301,6 +308,13 @@ def build(v):
     .scn {{ position:relative; display:inline-block; width:64px; height:80px; }}
     .scd {{ position:absolute; inset:0; font-size:64px; line-height:80px; text-align:center; opacity:0; }}
     .vs {{ font-style:normal; padding:0 16px 6px; border-radius:999px; background:var(--deep); color:var(--cream); font-weight:900; font-size:38px; }}
+    .bxw {{ position:absolute; }}
+    .bxi {{ position:absolute; inset:0; opacity:0; border-radius:34px; box-shadow:0 18px 50px rgba(0,0,0,.45); }}
+    .bxim {{ position:absolute; inset:0; width:100%; height:100%; }}
+    .vs3 {{ position:absolute; width:48px; height:48px; color:#fff; font-family:Cairo, sans-serif; font-weight:900; font-size:22px; line-height:44px; text-align:center; direction:ltr; }}
+    .scw3 {{ position:absolute; }}
+    .sc3 {{ position:absolute; width:76px; height:76px; border-radius:50%; background:#8b1e1e; }}
+    .sc3 .scd2 {{ font-size:46px; line-height:72px; color:#fff; text-shadow:none; }}
     .pnw {{ position:absolute; left:0; top:0; width:1080px; height:1130px; }}
     .pnl {{ position:absolute; left:0; top:0; width:1080px; height:1130px; }}
     .scw2 {{ position:absolute; left:0; top:0; width:1080px; height:1130px; }}
@@ -335,7 +349,7 @@ def build(v):
             continue
         ws = [(w0 - s["a"] + s["t0"], w1 - s["a"] + s["t0"], t) for w0, w1, t in caption_words(s)]
         cls = "host" if s.get("host") else "guest"
-        for g in groups_of(ws, s.get("maxw", 3)):
+        for g in groups_of(ws, min(2, s.get("maxw", 2))):
             st = round(max(s["t0"] + 0.02, g[0][0] - 0.05), 2)
             spans_ = " ".join(f'<span class="cw{" num" if any(ch.isdigit() for ch in w[2]) else ""}">{html.escape(w[2])}</span>' for w in g)
             rows.append((gi, st, g, cls, spans_, s["t1"]))
@@ -346,15 +360,15 @@ def build(v):
         if en - st < 0.25:
             en = round(min(st + 0.25, nxt), 2)
         js.append(f'    G("#cg{gi}", {st}, {en}, [{", ".join(str(round(w[0], 2)) for w in g)}]);')
-        rows[k] = f'    <div id="cg{gi}" class="cg {cls}"><span class="cp">{spans_}</span></div>'
+        rows[k] = f'    <div id="cg{gi}" class="cg {cls}" data-layout-allow-safe-zone><span class="cp">{spans_}</span></div>'
+    CAPB = 1920 - (BY - 30) if BOX else 700
     cap = f'''<template>
   <style>
 {FONTS}
     #root {{ position:absolute; inset:0; direction:rtl; font-family:Cairo, sans-serif; {VARS} }}
-    .cg {{ position:absolute; left:120px; width:660px; bottom:684px; text-align:center; opacity:0; overflow:visible; }}
-    .cp {{ display:inline-block; max-width:660px; padding:4px 26px 14px; border-radius:24px; background:rgba(16,32,24,.66); font-weight:900; font-size:58px; line-height:1.35; }}
-    .guest .cw {{ color:#ffffff; }}
-    .host .cw {{ color:var(--gold); }}
+    .cg {{ position:absolute; left:90px; width:900px; bottom:{CAPB}px; text-align:center; opacity:0; overflow:visible; }}
+    .cp {{ display:inline-block; max-width:900px; font-weight:900; font-size:92px; line-height:1.2; color:#fff; -webkit-text-stroke:14px #000; paint-order:stroke fill; text-shadow:0 6px 18px rgba(0,0,0,.35); }}
+    .cw {{ color:#fff; }}
     .cw {{ display:inline-block; }}
     .cw.num {{ color:var(--gold); font-size:1.3em; line-height:1; }}
   </style>
