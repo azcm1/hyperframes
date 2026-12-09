@@ -182,6 +182,9 @@ def build(v):
         cur = s["t1"]
     if F - cur > 0.3:
         spans.append((cur, F))
+    if v.get("noTitleFrom"):  # no question pill once this clip starts (the company's closing words)
+        stop = next(s["t0"] for s in segs if s["c"] == v["noTitleFrom"])
+        spans = [(a, min(b, stop)) for a, b in spans if a < stop - 0.3]
     if v.get("score") and cardsegs:  # the live score takes the title's place once the card is shown
         spans = [sp for sp in spans if sp[1] <= cardsegs[0]["t0"] + 0.01]
     for i, (a, b) in enumerate(spans):
@@ -279,8 +282,8 @@ def build(v):
     #root {{ position:absolute; inset:0; font-family:Cairo, sans-serif; direction:rtl; {VARS} }}
     .cardw {{ position:absolute; inset:0; overflow:hidden; background:var(--green); }}
     .cardi {{ position:absolute; inset:0; width:1080px; height:1920px; opacity:0; }}
-    .ttlw {{ position:absolute; left:210px; top:150px; width:660px; text-align:center; }}
-    .lgw {{ position:absolute; left:30px; top:133px; width:170px; height:138px; }}
+    .ttlw {{ position:absolute; left:280px; top:150px; width:660px; text-align:center; }}
+    .lgw {{ position:absolute; left:95px; top:133px; width:170px; height:138px; }}
     .lgi {{ width:170px; height:138px; filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 6px 14px rgba(0,0,0,.45)); opacity:0; }}
     .ttl {{ display:inline-block; max-width:660px; padding:8px 46px 18px; border-radius:999px; background:var(--green); box-shadow:0 0 0 6px var(--gold), 0 16px 40px rgba(0,0,0,.35); opacity:0; }}
     .ttl {{ text-wrap:balance; }}

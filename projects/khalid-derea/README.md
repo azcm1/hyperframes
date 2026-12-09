@@ -29,5 +29,9 @@ python3 tools/verify.py <slug>     # re-transcribe each cut to confirm it holds 
 cd v_<slug> && npx hyperframes render -q looks --max-bitrate 10M -o out.mp4
 ```
 
-Cut points snap to the quietest 10 ms near each requested time, except where two pieces of one clip meet.
+Cut points snap to the quietest 10 ms near each requested time, except where two pieces of one clip meet or a piece is marked `exact`.
+Whisper's word times drift by up to a second, so the answers in the rice, milk, founded and tea videos were cut from
+`tools/speaker/regions.py`: it splits a window into speech bursts and labels each one host or guest by comparing its
+log-mel shape with the host's own questions and the guest's earlier answers in the same clip. The host repeats every
+answer, so this is what keeps his repeats out.
 Challenge cards (`cards/`) are the person's own designs, shown in a white rounded box (`tools/boxes.py`) for the whole video, its bottom at y≈1560 so it stays clear of the TikTok/Instagram caption and username area.
