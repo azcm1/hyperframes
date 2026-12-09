@@ -128,6 +128,9 @@ def build(v):
     shutil.copytree(K + "base/assets", D + "/assets")
     if v.get("card"):
         shutil.copy(K + f"cards/{v['card']}.png", D + "/assets/card.png")
+    PANEL = v.get("panel")  # challenge picture stays up for the whole video, interviews below it
+    if PANEL:
+        shutil.copy(K + f"cards/panel_{PANEL}.png", D + "/assets/panel.png")
 
     # ---- footage: cut + concat
     parts, t, segs = [], 0.0, []
@@ -155,6 +158,10 @@ def build(v):
         tw.append(f'tl.fromTo("#cardi{i}", {{opacity:0, scale:1.08}}, {{opacity:1, scale:1, duration:0.3, ease:"power3.out"}}, {a});')
         tw.append(f'tl.to("#cardi{i}", {{scale:1.035, duration:{round(b - a - 0.5, 2)}, ease:"none"}}, {a + 0.3});')
         tw.append(f'tl.to("#cardi{i}", {{opacity:0, scale:0.94, duration:0.18, ease:"power2.in"}}, {round(b - 0.2, 2)});')
+    if PANEL:
+        els.append(f'''    <div id="panel" class="clip pnw" data-start="0" data-duration="{F}" data-track-index="2">
+      <img id="pnl" class="pnl" src="assets/panel.png" alt="" />
+    </div>''')
     # title pill: visible over footage whenever no card is up
     spans, cur = [], 0.0
     for s in cardsegs:
@@ -200,7 +207,7 @@ def build(v):
         tw.append(f'tl.to("#rvi{i}", {{opacity:0, duration:0.15}}, {round(b - 0.16, 2)});')
     # big guess badge (number answers)
     for i, s in enumerate(segs):
-        if not s.get("big"):
+        if not s.get("big") or PANEL:
             continue
         a = round(s["t0"] + max(0.0, s.get("bigAt", s["a"] + 0.2) - s["a"]), 2)
         b = round(s["t1"], 2)
@@ -237,10 +244,22 @@ def build(v):
                 tw.append(f'tl.set("#sc_{key}{c}", {{opacity:1}}, {t});')
                 tw.append(f'tl.set("#sp_{key}", {{scale:1.18}}, {t});')
                 tw.append(f'tl.to("#sp_{key}", {{scale:1, duration:0.4, ease:"back.out(3)"}}, {round(t + 0.01, 2)});')
-        els.append(f'''    <div id="score" class="clip scw" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="4">
+        if PANEL:
+            cols = []
+            for key, label, bgc, fgc in teams:
+                n = sum(1 for _, k in votes if k == key)
+                digits = "".join(f'<b id="sc_{key}{j}" class="scd2">{"".join(AR[int(c)] for c in str(j))}</b>' for j in range(n + 1))
+                x = v["scoreX"][key]
+                cols.append(f'<div id="sp_{key}" class="sc2" style="left:{x - 110}px;">{digits}</div>')
+            els.append(f'''    <div id="score" class="clip scw2" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="4" data-layout-allow-safe-zone>
+      <div id="scin" class="scin2">{''.join(cols)}<i class="vs2">ضد</i></div>
+    </div>''')
+            tw.append(f'tl.fromTo("#scin", {{opacity:0}}, {{opacity:1, duration:0.3}}, {a});')
+        else:
+            els.append(f'''    <div id="score" class="clip scw" data-start="{a}" data-duration="{round(b - a, 2)}" data-track-index="4">
       <div id="scin" class="scin">{'<i class="vs">ضد</i>'.join(cols)}</div>
     </div>''')
-        tw.append(f'tl.fromTo("#scin", {{opacity:0, y:-30}}, {{opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}}, {a});')
+            tw.append(f'tl.fromTo("#scin", {{opacity:0, y:-30}}, {{opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}}, {a});')
     # brand outro
     oc = f'      <div id="oc" class="oc" data-layout-allow-safe-zone><span class="ocp">{html.escape(v["cta"])}</span></div>\n' if v.get("cta") else ""
     els.append(f'''    <div id="outro" class="clip outw" data-start="{F}" data-duration="{OUT}" data-track-index="7">
@@ -282,6 +301,13 @@ def build(v):
     .scn {{ position:relative; display:inline-block; width:64px; height:80px; }}
     .scd {{ position:absolute; inset:0; font-size:64px; line-height:80px; text-align:center; opacity:0; }}
     .vs {{ font-style:normal; padding:0 16px 6px; border-radius:999px; background:var(--deep); color:var(--cream); font-weight:900; font-size:38px; }}
+    .pnw {{ position:absolute; left:0; top:0; width:1080px; height:1130px; }}
+    .pnl {{ position:absolute; left:0; top:0; width:1080px; height:1130px; }}
+    .scw2 {{ position:absolute; left:0; top:0; width:1080px; height:1130px; }}
+    .scin2 {{ position:absolute; inset:0; opacity:0; }}
+    .sc2 {{ position:absolute; top:930px; width:220px; height:160px; }}
+    .scd2 {{ position:absolute; inset:0; text-align:center; color:var(--gold); font-weight:900; font-size:130px; line-height:160px; opacity:0; text-shadow:0 6px 20px rgba(0,0,0,.35); }}
+    .vs2 {{ position:absolute; left:490px; top:720px; width:100px; height:100px; border-radius:50%; background:var(--gold); color:var(--deep); font-style:normal; font-weight:900; font-size:40px; line-height:92px; text-align:center; box-shadow:0 0 0 6px var(--green); }}
     .outw {{ position:absolute; inset:0; }}
     .ob {{ position:absolute; inset:0; background:var(--green); opacity:0; }}
     .oc {{ position:absolute; left:140px; width:800px; top:420px; text-align:center; opacity:0; }}
@@ -311,7 +337,7 @@ def build(v):
         cls = "host" if s.get("host") else "guest"
         for g in groups_of(ws, s.get("maxw", 3)):
             st = round(max(s["t0"] + 0.02, g[0][0] - 0.05), 2)
-            spans_ = " ".join(f'<span class="cw">{html.escape(w[2])}</span>' for w in g)
+            spans_ = " ".join(f'<span class="cw{" num" if any(ch.isdigit() for ch in w[2]) else ""}">{html.escape(w[2])}</span>' for w in g)
             rows.append((gi, st, g, cls, spans_, s["t1"]))
             gi += 1
     for k, (gi, st, g, cls, spans_, segend) in enumerate(rows):
@@ -330,6 +356,7 @@ def build(v):
     .guest .cw {{ color:#ffffff; }}
     .host .cw {{ color:var(--gold); }}
     .cw {{ display:inline-block; }}
+    .cw.num {{ color:var(--gold); font-size:1.3em; line-height:1; }}
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
 {chr(10).join(rows)}
@@ -352,6 +379,12 @@ def build(v):
 '''
     open(D + "/compositions/captions.html", "w", encoding="utf8").write(cap)
 
+    vtag = f'<video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="{F}" data-track-index="0" data-has-audio="true" playsinline></video>'
+    if PANEL:
+        # interviews in the lower window: source rows 380..1170 (faces and hands), under the picture panel
+        VID = f'      <div id="fw" style="position:absolute; left:0; top:1130px; width:1080px; height:790px; overflow:hidden;">\n        {vtag.replace('id="footage"', 'id="footage" style="top:-380px;"')}\n      </div>'
+    else:
+        VID = "      " + vtag
     idx = f'''<!doctype html>
 <html lang="ar" data-resolution="portrait">
   <head>
@@ -367,7 +400,7 @@ def build(v):
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{T}" data-width="1080" data-height="1920">
-      <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="{F}" data-track-index="0" data-has-audio="true" playsinline></video>
+{VID}
       <div id="ov" data-composition-id="ov" data-composition-src="compositions/ov.html" data-start="0" data-duration="{T}" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{F}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
     </div>
