@@ -4,15 +4,18 @@ Ad series for شركة خالد درع الدرع وشريكه, filmed 2026-12-0
 14 DJI clips (0254–0267, release `cc1212` of `azcm1/cc1212-footage.`). Every guest answered the same 7 questions,
 so each video is a montage of one question across all guests.
 
-| Video         | Question                                | Opens on                                                           |
-| ------------- | --------------------------------------- | ------------------------------------------------------------------ |
-| 1-food        | لو بتاكل أكلة وحدة طول عمرك؟            | بن قاسم (0267)                                                     |
-| 2-supermarket | وش أول شي تاخذه بالسوبر ماركت؟          | "ثوم!" (0260), then بن قاسم                                        |
-| 3-tea-coffee  | شاهي ولا قهوة؟ (live score)             | بن قاسم "مع الحزبين"                                               |
-| 4-rice        | كم حبة رز بالصورة؟ (guesses low → high) | "فوق المليون" (0257)                                               |
-| 5-differences | وش الفرق بين الصورتين؟                  | "القمر" (0263, 0264)                                               |
-| 6-milk        | كم حليب في الصورة؟                      | "حليب حليب حليب…" (0257)                                           |
-| 7-founded     | متى تأسست شركة خالد الدرع؟              | every answer, the 1992 reveal, then the company's own words (0266) |
+Each video opens on the host asking the question, then only the guests' own answers (the host's echoes are cut out).
+No brand outro: each video ends on its last answer.
+
+| Video         | Question                                | Opens on                                                |
+| ------------- | --------------------------------------- | ------------------------------------------------------- |
+| 1-food        | لو بتاكل أكلة وحدة طول عمرك؟            | بن قاسم (0267)                                          |
+| 2-supermarket | وش أول شي تاخذه بالسوبر ماركت؟          | بن قاسم (0267)                                          |
+| 3-tea-coffee  | شاهي ولا قهوة؟ (live score)             | the older lady (0257)                                   |
+| 4-rice        | كم حبة رز بالصورة؟ (guesses low → high) | 0259, ends on "فوق المليون" (0257)                      |
+| 5-differences | وش الفرق بين الصورتين؟                  | 0263                                                    |
+| 6-milk        | كم حليب في الصورة؟                      | 0260 counting to 13                                     |
+| 7-founded     | متى تأسست شركة خالد الدرع؟              | wrong guesses fast, right ones, then the company (0266) |
 
 ## Rebuild
 
@@ -27,4 +30,4 @@ cd v_<slug> && npx hyperframes render -q looks --max-bitrate 10M -o out.mp4
 ```
 
 Cut points snap to the quietest 10 ms near each requested time, except where two pieces of one clip meet.
-Challenge cards (`cards/`) are the person's own designs, shown full frame while the host asks.
+Challenge cards (`cards/`) are the person's own designs, shown in a white rounded box (`tools/boxes.py`) for the whole video, its bottom at y≈1560 so it stays clear of the TikTok/Instagram caption and username area.

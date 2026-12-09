@@ -55,9 +55,9 @@ def cut(seg):
     c = seg["c"]
     if not seg.get("exact"):
         if not seg.get("xa"):
-            seg["a"] = snap(c, seg["a"], -0.25, 0.05)
+            seg["a"] = snap(c, seg["a"], -0.12, 0.03)
         if not seg.get("xb"):
-            seg["b"] = snap(c, seg["b"], -0.05, 0.3)
+            seg["b"] = snap(c, seg["b"], -0.03, 0.15)
     a, b = seg["a"], seg["b"]
     key = hashlib.md5(f"{c}{a}{b}v3".encode()).hexdigest()[:10]
     out = K + f"cache/{c}_{key}.mp4"
@@ -148,8 +148,7 @@ def build(v):
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", D + "/assets/footage.mp4"])
     os.remove(lst)
     F = round(dur(D + "/assets/footage.mp4") - 0.02, 2)
-    OUT = 3.4 if v.get("cta") else 2.6  # brand outro (carries the CTA)
-    T = round(F + OUT, 2)
+    T = F  # no brand outro: the video ends on the last answer
 
     # ---- overlays
     els, tw = [], []
@@ -267,18 +266,6 @@ def build(v):
       <div id="scin" class="scin">{'<i class="vs">ضد</i>'.join(cols)}</div>
     </div>''')
             tw.append(f'tl.fromTo("#scin", {{opacity:0, y:-30}}, {{opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}}, {a});')
-    # brand outro
-    oc = f'      <div id="oc" class="oc" data-layout-allow-safe-zone><span class="ocp">{html.escape(v["cta"])}</span></div>\n' if v.get("cta") else ""
-    els.append(f'''    <div id="outro" class="clip outw" data-start="{F}" data-duration="{OUT}" data-track-index="7">
-      <div id="ob" class="ob"></div>
-{oc}      <div id="o1" class="o1" data-layout-allow-safe-zone>{html.escape(BRAND)}</div>
-      <div id="o2" class="o2" data-layout-allow-safe-zone><span class="o2p">منذ ١٩٩٢</span></div>
-    </div>''')
-    tw.append(f'tl.fromTo("#ob", {{opacity:0}}, {{opacity:1, duration:0.25, ease:"power2.out"}}, {F});')
-    if v.get("cta"):
-        tw.append(f'tl.fromTo("#oc", {{opacity:0, y:-40, scale:0.8}}, {{opacity:1, y:0, scale:1, duration:0.4, ease:"back.out(1.8)"}}, {F + 0.1});')
-    tw.append(f'tl.fromTo("#o1", {{opacity:0, y:50}}, {{opacity:1, y:0, duration:0.45, ease:"power3.out"}}, {F + 0.15});')
-    tw.append(f'tl.fromTo("#o2", {{opacity:0, scale:0.6}}, {{opacity:1, scale:1, duration:0.4, ease:"back.out(2)"}}, {F + 0.45});')
 
     ov = f'''<template>
   <style>
@@ -322,13 +309,6 @@ def build(v):
     .sc2 {{ position:absolute; top:930px; width:220px; height:160px; }}
     .scd2 {{ position:absolute; inset:0; text-align:center; color:var(--gold); font-weight:900; font-size:130px; line-height:160px; opacity:0; text-shadow:0 6px 20px rgba(0,0,0,.35); }}
     .vs2 {{ position:absolute; left:490px; top:720px; width:100px; height:100px; border-radius:50%; background:var(--gold); color:var(--deep); font-style:normal; font-weight:900; font-size:40px; line-height:92px; text-align:center; box-shadow:0 0 0 6px var(--green); }}
-    .outw {{ position:absolute; inset:0; }}
-    .ob {{ position:absolute; inset:0; background:var(--green); opacity:0; }}
-    .oc {{ position:absolute; left:140px; width:800px; top:420px; text-align:center; opacity:0; }}
-    .ocp {{ display:inline-block; padding:10px 44px 22px; border-radius:40px; background:var(--cream); color:var(--deep); font-weight:900; font-size:56px; line-height:1.35; }}
-    .o1 {{ position:absolute; left:140px; width:800px; top:{760 if v.get("cta") else 600}px; text-align:center; color:var(--cream); font-weight:900; font-size:84px; line-height:1.3; opacity:0; }}
-    .o2 {{ position:absolute; left:140px; width:800px; top:{1020 if v.get("cta") else 860}px; text-align:center; opacity:0; color:var(--deep); font-weight:900; font-size:64px; }}
-    .o2p {{ display:inline-block; padding:6px 50px 16px; border-radius:999px; background:var(--gold); }}
   </style>
   <div id="root" data-composition-id="ov" data-width="1080" data-height="1920" data-layout-allow-overlap>
 {chr(10).join(els)}

@@ -21,7 +21,7 @@ def box(name, parts, w, gap=56, vs=True, foot=0):
         d.ellipse((cx - 24, cy - 24, cx + 24, cy + 24), fill=(31, 77, 58))
     out.save(f"cards/box_{name}.png")
     print(name, w, h, "centres", centres, "vsY", PAD + max(c.height for c in crops) // 2)
-box("rice", [(80, 595, 1000, 1515)], 600)
+box("rice", [(80, 595, 1000, 1515)], 560)
 box("diff", [(90, 384, 990, 1064), (90, 1104, 990, 1784)], 800)
-box("milk", [(80, 492, 1000, 1706)], 560)
+box("milk", [(80, 492, 1000, 1706)], 500)
 box("teacoffee", [(80, 1136, 1000, 1706), (80, 408, 1000, 978)], 800, foot=90)  # room for the score under each
