@@ -135,7 +135,7 @@ def build(v):
         from PIL import Image
         BW, BH = Image.open(K + f"cards/box_{BOX}.png").size
         BX, BY = (1080 - BW) // 2, v["boxTop"]
-    shutil.copy(K + "cards/logo_box.png", D + "/assets/logo.png")
+    shutil.copy(K + "cards/logo_clear.png", D + "/assets/logo.png")
 
     # ---- footage: cut + concat
     parts, t, segs = [], 0.0, []
@@ -169,7 +169,7 @@ def build(v):
       <div id="bxi" class="bxi"><img class="bxim" src="assets/box.png" alt="" />{vsel}</div>
     </div>''')
         tw.append('tl.fromTo("#bxi", {opacity:0, scale:0.7, y:60}, {opacity:1, scale:1, y:0, duration:0.45, ease:"back.out(1.7)"}, 0.25);')
-    # company logo in a white box, top right, the whole video (the Al-Ajlan layout)
+    # company logo (background removed), top left, the whole video
     els.append(f'''    <div id="logo" class="clip lgw" data-start="0" data-duration="{T}" data-track-index="6" data-layout-allow-safe-zone>
       <img id="lgi" class="lgi" src="assets/logo.png" alt="" />
     </div>''')
@@ -279,10 +279,10 @@ def build(v):
     #root {{ position:absolute; inset:0; font-family:Cairo, sans-serif; direction:rtl; {VARS} }}
     .cardw {{ position:absolute; inset:0; overflow:hidden; background:var(--green); }}
     .cardi {{ position:absolute; inset:0; width:1080px; height:1920px; opacity:0; }}
-    .ttlw {{ position:absolute; left:40px; top:150px; width:840px; text-align:center; }}
-    .lgw {{ position:absolute; left:896px; top:127px; width:150px; height:150px; }}
-    .lgi {{ width:150px; height:150px; border-radius:20px; box-shadow:0 12px 30px rgba(0,0,0,.35); opacity:0; }}
-    .ttl {{ display:inline-block; max-width:800px; padding:8px 46px 18px; border-radius:999px; background:var(--green); box-shadow:0 0 0 6px var(--gold), 0 16px 40px rgba(0,0,0,.35); opacity:0; }}
+    .ttlw {{ position:absolute; left:210px; top:150px; width:660px; text-align:center; }}
+    .lgw {{ position:absolute; left:30px; top:133px; width:170px; height:138px; }}
+    .lgi {{ width:170px; height:138px; filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 6px 14px rgba(0,0,0,.45)); opacity:0; }}
+    .ttl {{ display:inline-block; max-width:660px; padding:8px 46px 18px; border-radius:999px; background:var(--green); box-shadow:0 0 0 6px var(--gold), 0 16px 40px rgba(0,0,0,.35); opacity:0; }}
     .ttl {{ text-wrap:balance; }}
     .tq {{ color:var(--cream); font-weight:900; font-size:{v.get("titleSize", 58)}px; line-height:1.35; }}
     .nmw {{ position:absolute; width:400px; text-align:center; }}
