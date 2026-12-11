@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { background: #000; }
+      #cam { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 45%; }
+      #a-roll { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #fx, #captions { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="76.6" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="a-roll" class="clip" src="assets/footage.mp4" playsinline data-start="0" data-duration="76.6" data-track-index="0" data-has-audio="true"></video>
+      </div>
+      <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="76.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="76.6" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <audio id="sfx0" class="clip" src="assets/sfx/whoosh.mp3" data-start="2.65" data-duration="0.57" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/pop.mp3" data-start="3.35" data-duration="0.72" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/pop.mp3" data-start="8.95" data-duration="0.72" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="13.41" data-duration="2.12" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="sfx4" class="clip" src="assets/sfx/pop.mp3" data-start="14.35" data-duration="0.72" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="sfx5" class="clip" src="assets/sfx/pop.mp3" data-start="21.35" data-duration="0.72" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx6" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="25.88" data-duration="2.12" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="sfx7" class="clip" src="assets/sfx/pop.mp3" data-start="25.95" data-duration="0.72" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="sfx8" class="clip" src="assets/sfx/pop.mp3" data-start="36.65" data-duration="0.72" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx9" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="40.18" data-duration="2.12" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="sfx10" class="clip" src="assets/sfx/pop.mp3" data-start="46.85" data-duration="0.72" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="sfx11" class="clip" src="assets/sfx/pop.mp3" data-start="52.65" data-duration="0.72" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx12" class="clip" src="assets/sfx/pop.mp3" data-start="55.35" data-duration="0.72" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="sfx13" class="clip" src="assets/sfx/pop.mp3" data-start="58.45" data-duration="0.72" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="sfx14" class="clip" src="assets/sfx/pop.mp3" data-start="64.35" data-duration="0.72" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="sfx15" class="clip" src="assets/sfx/sparkle.mp3" data-start="74.0" data-duration="1.8" data-track-index="6" data-volume="0.45"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // punch-ins on the spoken peaks (camera wrapper, never the timed video)
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.07, duration: 0.22, ease: "power3.out" }, 2.28); // MSC
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 3.0);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.06, duration: 0.22, ease: "power3.out" }, 5.3); // الزحليقة
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 6.02);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.09, duration: 0.22, ease: "power3.out" }, 13.41); // خرافية
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 14.13);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.07, duration: 0.22, ease: "power3.out" }, 18.61); // ما شاء الله
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 19.33);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.07, duration: 0.22, ease: "power3.out" }, 24.11); // خرافي
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 24.83);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.09, duration: 0.22, ease: "power3.out" }, 25.88); // مجاني
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 26.6);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.07, duration: 0.22, ease: "power3.out" }, 36.72); // مرجيحة
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 37.44);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.08, duration: 0.22, ease: "power3.out" }, 40.18); // غريبة
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 40.9);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.06, duration: 0.22, ease: "power3.out" }, 47.4); // مسابح
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 48.12);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.07, duration: 0.22, ease: "power3.out" }, 52.82); // دباب
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 53.54);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.07, duration: 0.22, ease: "power3.out" }, 55.28); // سيارات
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 56.0);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.08, duration: 0.22, ease: "power3.out" }, 63.38); // القمر
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 64.1);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.08, duration: 0.22, ease: "power3.out" }, 71.38); // خرافي
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 72.1);
+      tl.fromTo("#cam", { scale: 1 }, { immediateRender: false, scale: 1.06, duration: 0.22, ease: "power3.out" }, 72.8); // World Asia
+      tl.to("#cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 73.92);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

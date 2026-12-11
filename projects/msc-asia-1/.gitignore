@@ -1,0 +1,5 @@
+.hyperframes/
+renders/
+assets/*.mov
+assets/*.mp4
+assets/*.proxy.*
