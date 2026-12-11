@@ -48,8 +48,8 @@ def two_layer(text, cls="", tid=None):
     t = esc(text)
     d = "ltr" if text.isascii() else "rtl"
     return (
-        f'<span{i} class="tt {cls}" dir="{d}"><span class="st" aria-hidden="true" data-layout-ignore>{t}</span>'
-        f'<span class="fl">{t}</span></span>'
+        f'<span{i} class="tt {cls}" dir="{d}"><span class="st" dir="{d}" aria-hidden="true" data-layout-ignore>{t}</span>'
+        f'<span class="fl" dir="{d}">{t}</span></span>'
     )
 
 
@@ -186,6 +186,7 @@ def build_fx(spec):
       <div class="hook-in center">
         <div id="hook-l1" class="hook-line">{two_layer(hook["l1"], "big")}</div>
         <div id="hook-l2" class="hook-line">{two_layer(hook["l2"], "big gold")}</div>
+        {('<div id="hook-l3" class="hook-line row">' + "".join(two_layer(t, "big") for t in hook["l3"]) + '</div>') if hook.get("l3") else ""}
         <svg id="hook-wave" class="wave" viewBox="0 0 600 40"><path d="M5 20 Q 42.5 0 80 20 T 155 20 T 230 20 T 305 20 T 380 20 T 455 20 T 530 20 T 595 20" /></svg>
       </div>
     </div>"""
@@ -194,6 +195,7 @@ def build_fx(spec):
         f"""
       tl.fromTo("#hook-l1", {{ scale: 0.92 }}, {{ scale: 1, duration: 0.5, ease: "back.out(2)" }}, 0);
       tl.fromTo("#hook-l2", {{ scale: 0.85, rotation: -3 }}, {{ scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.4)" }}, 0.12);
+      {'tl.fromTo("#hook-l3", { scale: 0.85 }, { scale: 1, duration: 0.6, ease: "back.out(2.4)" }, 0.24);' if hook.get("l3") else ""}
       tl.fromTo("#hook-wave path", {{ strokeDashoffset: 700 }}, {{ strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }}, 0);
       tl.to("#hook-wave path", {{ strokeDashoffset: -700, duration: {round(he - 1.1, 2)}, ease: "none" }}, 1.1);
       tl.to("#hook .hook-in", {{ y: -260, opacity: 0, duration: 0.3, ease: "power3.in" }}, {he - 0.3});"""
@@ -321,6 +323,7 @@ def build_fx(spec):
     #hook {{ top: 285px; }}
     .hook-in {{ gap: 0; filter: drop-shadow(0 9px 0 #17b6dc) drop-shadow(0 18px 22px rgba(2, 10, 30, 0.55)); }}
     .hook-line {{ margin-top: -14px; }}
+    .hook-line.row {{ display: flex; flex-direction: row; direction: ltr; gap: 26px; }}
     .pill {{
       display: inline-flex; align-items: center; gap: 14px; padding: 10px 30px 8px; border-radius: 999px;
       font-family: "Archivo Black", sans-serif; font-size: 36px; letter-spacing: 0.14em; color: #ffd66b;

@@ -32,6 +32,7 @@
     #hook { top: 285px; }
     .hook-in { gap: 0; filter: drop-shadow(0 9px 0 #17b6dc) drop-shadow(0 18px 22px rgba(2, 10, 30, 0.55)); }
     .hook-line { margin-top: -14px; }
+    .hook-line.row { display: flex; flex-direction: row; direction: ltr; gap: 26px; }
     .pill {
       display: inline-flex; align-items: center; gap: 14px; padding: 10px 30px 8px; border-radius: 999px;
       font-family: "Archivo Black", sans-serif; font-size: 36px; letter-spacing: 0.14em; color: #ffd66b;
@@ -94,14 +95,15 @@
   <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="hook" class="clip fxc" data-start="0" data-duration="3.0" data-track-index="0">
       <div class="hook-in center">
-        <div id="hook-l1" class="hook-line"><span class="tt big" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>٤ أيام على أكبر</span><span class="fl">٤ أيام على أكبر</span></span></div>
-        <div id="hook-l2" class="hook-line"><span class="tt big gold" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>كروز بالعالم!</span><span class="fl">كروز بالعالم!</span></span></div>
+        <div id="hook-l1" class="hook-line"><span class="tt big" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>٤ أيام على أكبر</span><span class="fl" dir="rtl">٤ أيام على أكبر</span></span></div>
+        <div id="hook-l2" class="hook-line"><span class="tt big gold" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>كروز بالعالم</span><span class="fl" dir="rtl">كروز بالعالم</span></span></div>
+        <div id="hook-l3" class="hook-line row"><span class="tt big" dir="ltr"><span class="st" dir="ltr" aria-hidden="true" data-layout-ignore>!MSC</span><span class="fl" dir="ltr">!MSC</span></span><span class="tt big" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>عند</span><span class="fl" dir="rtl">عند</span></span></div>
         <svg id="hook-wave" class="wave" viewBox="0 0 600 40"><path d="M5 20 Q 42.5 0 80 20 T 155 20 T 230 20 T 305 20 T 380 20 T 455 20 T 530 20 T 595 20" /></svg>
       </div>
     </div>
     <div id="cta" class="clip fxc" data-start="74.0" data-duration="2.6" data-track-index="5">
       <div class="cta-in center">
-        <div id="cta-l1"><span class="tt big" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>تابعني للجزء الجاي!</span><span class="fl">تابعني للجزء الجاي!</span></span></div>
+        <div id="cta-l1"><span class="tt big" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>تابعني للجزء الجاي!</span><span class="fl" dir="rtl">تابعني للجزء الجاي!</span></span></div>
         <div id="cta-l2" class="cta-q"><svg class="ico q-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="3.4"/><circle cx="16.5" cy="8" r="2.8"/><path d="M1.5 20c0-4 2.9-7 6.5-7s6.5 3 6.5 7z"/><path d="M15.5 20c0-2.6-.8-4.8-2.2-6.3a5.5 5.5 0 0 1 9.2 4.3V20z"/></svg><span dir="rtl">وش أكثر شي عجبك؟</span></div>
         <svg id="cta-arrow" class="arrow" viewBox="0 0 60 80"><path d="M30 4 V64 M10 46 L30 70 L50 46" /></svg>
       </div>
@@ -112,6 +114,7 @@
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#hook-l1", { scale: 0.92 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, 0);
       tl.fromTo("#hook-l2", { scale: 0.85, rotation: -3 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(2.4)" }, 0.12);
+      tl.fromTo("#hook-l3", { scale: 0.85 }, { scale: 1, duration: 0.6, ease: "back.out(2.4)" }, 0.24);
       tl.fromTo("#hook-wave path", { strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0);
       tl.to("#hook-wave path", { strokeDashoffset: -700, duration: 1.9, ease: "none" }, 1.1);
       tl.to("#hook .hook-in", { y: -260, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.7);
