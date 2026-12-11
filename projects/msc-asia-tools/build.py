@@ -55,8 +55,9 @@ def two_layer(text, cls="", tid=None):
 
 FONT_FACE = """
     @font-face {
-      font-family: "Lalezar";
-      src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype");
+      font-family: "Bukra";
+      src: url("assets/fonts/29LT-Bukra-Bold.otf") format("opentype");
+      font-weight: 700;
       font-display: block;
     }"""
 
@@ -126,11 +127,11 @@ def build_captions(spec, words):
     }}
     .cin {{
       display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 0 30px;
-      font-family: "Lalezar", sans-serif; font-size: 96px; line-height: 1.3; white-space: nowrap;
+      font-family: "Bukra", sans-serif; font-size: 96px; line-height: 1.3; white-space: nowrap;
       filter: drop-shadow(0 8px 0 #17b6dc) drop-shadow(0 18px 20px rgba(2, 10, 30, 0.55));
     }}
     .cw {{ position: relative; display: inline-block; transform-origin: 50% 70%; }}
-    .cw.ltr {{ font-family: "Archivo Black", sans-serif; font-size: 0.62em; margin: 0 6px; }}
+    .cw.ltr {{ margin: 0 4px; }}
     .cw .st {{ color: #06183a; -webkit-text-stroke: 16px #06183a; paint-order: stroke fill; }}
     .cw .fl {{
       position: absolute; inset: 0; color: #ffffff;
@@ -148,7 +149,7 @@ def build_captions(spec, words):
       G.forEach(function (g, gi) {{
         const el = document.querySelector("#" + g.id + " .cin");
         const n = el.textContent.replace(/\\s+/g, " ").trim().length;
-        el.style.fontSize = (n <= 9 ? 116 : n <= 13 ? 100 : n <= 17 ? 86 : n <= 21 ? 74 : 64) + "px";
+        el.style.fontSize = (n <= 9 ? 100 : n <= 13 ? 86 : n <= 17 ? 74 : n <= 21 ? 64 : 56) + "px";
         tl.fromTo(el, {{ scale: 0.85, y: 16, opacity: 0 }},
           {{ scale: 1, y: 0, opacity: 1, duration: 0.16, ease: "power2.out" }}, g.s);
         g.w.forEach(function (wd, k) {{
@@ -182,7 +183,7 @@ def build_fx(spec):
     # hook: on screen from frame 0 (thumbnail), exits upward
     he = hook["end"]
     parts.append(
-        f"""    <div id="hook" class="clip fxc" data-start="0" data-duration="{he}" data-track-index="0">
+        f"""    <div id="hook" class="clip fxc" data-start="0" data-duration="{he}" data-track-index="0" style="top: {hook.get("top", 285)}px">
       <div class="hook-in center">
         <div id="hook-l1" class="hook-line">{two_layer(hook["l1"], "big")}</div>
         <div id="hook-l2" class="hook-line">{two_layer(hook["l2"], "big gold")}</div>
@@ -276,7 +277,7 @@ def build_fx(spec):
     parts.append(
         f"""    <div id="cta" class="clip fxc" data-start="{cs}" data-duration="{round(dur - cs, 2)}" data-track-index="5">
       <div class="cta-in center">
-        <div id="cta-l1">{two_layer(c["l1"], "big")}</div>
+        <div id="cta-l1">{two_layer(c["l1"], "big cta")}</div>
         <div id="cta-l2" class="cta-q">{icon("people", "ico q-ico")}<span dir="rtl">{esc(c["l2"])}</span></div>
         <svg id="cta-arrow" class="arrow" viewBox="0 0 60 80"><path d="M30 4 V64 M10 46 L30 70 L50 46" /></svg>
       </div>
@@ -299,7 +300,7 @@ def build_fx(spec):
     #root {{ position: absolute; inset: 0; overflow: visible; pointer-events: none; }}
     .fxc {{ position: absolute; left: 0; right: 0; overflow: visible; }}
     .center {{ display: flex; flex-direction: column; align-items: center; }}
-    .tt {{ position: relative; display: inline-block; font-family: "Lalezar", sans-serif; line-height: 1.25; white-space: nowrap; }}
+    .tt {{ position: relative; display: inline-block; font-family: "Bukra", sans-serif; line-height: 1.25; white-space: nowrap; }}
     .tt .st {{ color: #06183a; -webkit-text-stroke: 0.16em #06183a; paint-order: stroke fill; }}
     .tt .fl {{ position: absolute; inset: 0; color: #ffffff; }}
     .tt.gold .fl {{
@@ -314,7 +315,8 @@ def build_fx(spec):
       background-image: linear-gradient(180deg, #fff0ec 0%, #ff8a73 45%, #ff3b3b 100%);
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }}
-    .tt.big {{ font-size: 116px; }}
+    .tt.big {{ font-size: 94px; }}
+    .tt.big.cta {{ font-size: 76px; }}
     .tt.huge {{ font-size: 168px; }}
     .tt.small {{ font-size: 50px; }}
     .drop {{ filter: drop-shadow(0 8px 0 #17b6dc) drop-shadow(0 18px 22px rgba(2, 10, 30, 0.55)); }}
@@ -322,11 +324,11 @@ def build_fx(spec):
 
     #hook {{ top: 285px; }}
     .hook-in {{ gap: 0; filter: drop-shadow(0 9px 0 #17b6dc) drop-shadow(0 18px 22px rgba(2, 10, 30, 0.55)); }}
-    .hook-line {{ margin-top: -14px; }}
+    .hook-line {{ margin-top: 6px; }}
     .hook-line.row {{ display: flex; flex-direction: row; direction: ltr; gap: 26px; }}
     .pill {{
       display: inline-flex; align-items: center; gap: 14px; padding: 10px 30px 8px; border-radius: 999px;
-      font-family: "Archivo Black", sans-serif; font-size: 36px; letter-spacing: 0.14em; color: #ffd66b;
+      font-family: "Bukra", sans-serif; font-size: 36px; letter-spacing: 0.14em; color: #ffd66b;
       background: #06183a; border: 4px solid #ffd66b; margin-bottom: 18px;
     }}
     .pill .ico {{ font-size: 44px; color: #ffd66b; }}
@@ -336,7 +338,7 @@ def build_fx(spec):
     #loc {{ position: absolute; left: 124px; top: 272px; overflow: visible; }}
     .loc-in {{
       display: inline-flex; align-items: center; gap: 10px; padding: 8px 22px 8px 16px; border-radius: 999px;
-      font-family: "Archivo Black", sans-serif; font-size: 28px; color: #fff; letter-spacing: 0.04em;
+      font-family: "Bukra", sans-serif; font-size: 28px; color: #fff; letter-spacing: 0.04em;
       background: rgba(6, 24, 58, 0.82); border: 3px solid #ffd66b;
     }}
     .loc-in .ico {{ font-size: 34px; color: #ff5a4e; }}
@@ -349,7 +351,7 @@ def build_fx(spec):
       direction: rtl;
     }}
     .chip-ico {{ font-size: 60px; color: #06183a; background: #ffd66b; border-radius: 18px; padding: 8px; width: 76px; height: 76px; }}
-    .chip-t {{ font-family: "Lalezar", sans-serif; font-size: 62px; color: #fff; line-height: 1.2; white-space: nowrap; }}
+    .chip-t {{ font-family: "Bukra", sans-serif; font-size: 62px; color: #fff; line-height: 1.2; white-space: nowrap; }}
 
     .stamp {{ height: 260px; }}
     .stamp-in {{ filter: drop-shadow(0 10px 0 #17b6dc) drop-shadow(0 20px 26px rgba(2, 10, 30, 0.6)); }}
@@ -377,7 +379,7 @@ def build_fx(spec):
     .cta-q {{
       display: inline-flex; align-items: center; gap: 16px; padding: 14px 34px 16px; border-radius: 30px;
       background: #ffffff; border: 5px solid #06183a; direction: rtl;
-      font-family: "Lalezar", sans-serif; font-size: 58px; color: #06183a; white-space: nowrap;
+      font-family: "Bukra", sans-serif; font-size: 50px; color: #06183a; white-space: nowrap;
     }}
     .q-ico {{ font-size: 62px; color: #17b6dc; }}
     .arrow {{ width: 70px; height: 92px; overflow: visible; }}

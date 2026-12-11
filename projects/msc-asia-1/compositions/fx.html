@@ -1,14 +1,15 @@
 <template>
   <style>
     @font-face {
-      font-family: "Lalezar";
-      src: url("assets/fonts/Lalezar-Regular.ttf") format("truetype");
+      font-family: "Bukra";
+      src: url("assets/fonts/29LT-Bukra-Bold.otf") format("opentype");
+      font-weight: 700;
       font-display: block;
     }
     #root { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
     .fxc { position: absolute; left: 0; right: 0; overflow: visible; }
     .center { display: flex; flex-direction: column; align-items: center; }
-    .tt { position: relative; display: inline-block; font-family: "Lalezar", sans-serif; line-height: 1.25; white-space: nowrap; }
+    .tt { position: relative; display: inline-block; font-family: "Bukra", sans-serif; line-height: 1.25; white-space: nowrap; }
     .tt .st { color: #06183a; -webkit-text-stroke: 0.16em #06183a; paint-order: stroke fill; }
     .tt .fl { position: absolute; inset: 0; color: #ffffff; }
     .tt.gold .fl {
@@ -23,7 +24,8 @@
       background-image: linear-gradient(180deg, #fff0ec 0%, #ff8a73 45%, #ff3b3b 100%);
       -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .tt.big { font-size: 116px; }
+    .tt.big { font-size: 94px; }
+    .tt.big.cta { font-size: 76px; }
     .tt.huge { font-size: 168px; }
     .tt.small { font-size: 50px; }
     .drop { filter: drop-shadow(0 8px 0 #17b6dc) drop-shadow(0 18px 22px rgba(2, 10, 30, 0.55)); }
@@ -31,11 +33,11 @@
 
     #hook { top: 285px; }
     .hook-in { gap: 0; filter: drop-shadow(0 9px 0 #17b6dc) drop-shadow(0 18px 22px rgba(2, 10, 30, 0.55)); }
-    .hook-line { margin-top: -14px; }
+    .hook-line { margin-top: 6px; }
     .hook-line.row { display: flex; flex-direction: row; direction: ltr; gap: 26px; }
     .pill {
       display: inline-flex; align-items: center; gap: 14px; padding: 10px 30px 8px; border-radius: 999px;
-      font-family: "Archivo Black", sans-serif; font-size: 36px; letter-spacing: 0.14em; color: #ffd66b;
+      font-family: "Bukra", sans-serif; font-size: 36px; letter-spacing: 0.14em; color: #ffd66b;
       background: #06183a; border: 4px solid #ffd66b; margin-bottom: 18px;
     }
     .pill .ico { font-size: 44px; color: #ffd66b; }
@@ -45,7 +47,7 @@
     #loc { position: absolute; left: 124px; top: 272px; overflow: visible; }
     .loc-in {
       display: inline-flex; align-items: center; gap: 10px; padding: 8px 22px 8px 16px; border-radius: 999px;
-      font-family: "Archivo Black", sans-serif; font-size: 28px; color: #fff; letter-spacing: 0.04em;
+      font-family: "Bukra", sans-serif; font-size: 28px; color: #fff; letter-spacing: 0.04em;
       background: rgba(6, 24, 58, 0.82); border: 3px solid #ffd66b;
     }
     .loc-in .ico { font-size: 34px; color: #ff5a4e; }
@@ -58,7 +60,7 @@
       direction: rtl;
     }
     .chip-ico { font-size: 60px; color: #06183a; background: #ffd66b; border-radius: 18px; padding: 8px; width: 76px; height: 76px; }
-    .chip-t { font-family: "Lalezar", sans-serif; font-size: 62px; color: #fff; line-height: 1.2; white-space: nowrap; }
+    .chip-t { font-family: "Bukra", sans-serif; font-size: 62px; color: #fff; line-height: 1.2; white-space: nowrap; }
 
     .stamp { height: 260px; }
     .stamp-in { filter: drop-shadow(0 10px 0 #17b6dc) drop-shadow(0 20px 26px rgba(2, 10, 30, 0.6)); }
@@ -86,14 +88,14 @@
     .cta-q {
       display: inline-flex; align-items: center; gap: 16px; padding: 14px 34px 16px; border-radius: 30px;
       background: #ffffff; border: 5px solid #06183a; direction: rtl;
-      font-family: "Lalezar", sans-serif; font-size: 58px; color: #06183a; white-space: nowrap;
+      font-family: "Bukra", sans-serif; font-size: 50px; color: #06183a; white-space: nowrap;
     }
     .q-ico { font-size: 62px; color: #17b6dc; }
     .arrow { width: 70px; height: 92px; overflow: visible; }
     .arrow path { fill: none; stroke: #ffd66b; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
   </style>
   <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-layout-allow-overflow>
-    <div id="hook" class="clip fxc" data-start="0" data-duration="3.0" data-track-index="0">
+    <div id="hook" class="clip fxc" data-start="0" data-duration="3.0" data-track-index="0" style="top: 285px">
       <div class="hook-in center">
         <div id="hook-l1" class="hook-line"><span class="tt big" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>٤ أيام على أكبر</span><span class="fl" dir="rtl">٤ أيام على أكبر</span></span></div>
         <div id="hook-l2" class="hook-line"><span class="tt big gold" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>كروز بالعالم</span><span class="fl" dir="rtl">كروز بالعالم</span></span></div>
@@ -103,7 +105,7 @@
     </div>
     <div id="cta" class="clip fxc" data-start="74.0" data-duration="2.6" data-track-index="5">
       <div class="cta-in center">
-        <div id="cta-l1"><span class="tt big" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>تابعني للجزء الجاي!</span><span class="fl" dir="rtl">تابعني للجزء الجاي!</span></span></div>
+        <div id="cta-l1"><span class="tt big cta" dir="rtl"><span class="st" dir="rtl" aria-hidden="true" data-layout-ignore>تابعني للجزء الجاي!</span><span class="fl" dir="rtl">تابعني للجزء الجاي!</span></span></div>
         <div id="cta-l2" class="cta-q"><svg class="ico q-ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="3.4"/><circle cx="16.5" cy="8" r="2.8"/><path d="M1.5 20c0-4 2.9-7 6.5-7s6.5 3 6.5 7z"/><path d="M15.5 20c0-2.6-.8-4.8-2.2-6.3a5.5 5.5 0 0 1 9.2 4.3V20z"/></svg><span dir="rtl">وش أكثر شي عجبك؟</span></div>
         <svg id="cta-arrow" class="arrow" viewBox="0 0 60 80"><path d="M30 4 V64 M10 46 L30 70 L50 46" /></svg>
       </div>
