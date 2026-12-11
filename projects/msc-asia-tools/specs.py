@@ -97,7 +97,6 @@ SPECS = {
         ],
         "stamps": [
             {"s": 13.41, "e": 14.8, "text": "خرافية!", "tone": "gold", "rot": -6, "y": 600},
-            {"s": 25.88, "e": 27.3, "text": "مجاني!", "tone": "gold", "rot": 6, "y": 600},
             {"s": 40.18, "e": 41.6, "text": "غريبة!", "tone": "aqua", "rot": -5, "y": 600},
         ],
         "punches": [
@@ -143,7 +142,6 @@ SPECS = {
         ],
         "chips": [],
         "stamps": [
-            {"s": 9.5, "e": 11.3, "text": "آآآآه!!", "tone": "red", "rot": -7, "y": 560},
             {"s": 16.25, "e": 18.0, "text": "شوف تحت!", "tone": "aqua", "rot": 6, "y": 560},
             {"s": 21.0, "e": 23.1, "text": "يا ساتر!", "tone": "red", "rot": -6, "y": 560},
             {"s": 28.0, "e": 29.4, "text": "أوووه!", "tone": "gold", "rot": 5, "y": 560},
@@ -246,5 +244,13 @@ def sfx_for(spec):
     return sorted(out, key=lambda x: x[1])
 
 
-for _s in SPECS.values():
-    _s["sfx"] = sfx_for(_s)
+# Light, spontaneous cut: captions, the opening line and a comment prompt only.
+# No chips, stamps, meters or sfx; a few gentle punch-ins on the biggest moments.
+KEEP_PUNCHES = {"1": [5.3, 25.88, 40.18], "2": [4.63, 21.0, 32.1], "3": [7.37, 12.49]}
+
+for _k, _s in SPECS.items():
+    _s["chips"] = []
+    _s["stamps"] = []
+    _s.pop("meter", None)
+    _s["punches"] = [dict(p, scale=1.05) for p in _s["punches"] if p["at"] in KEEP_PUNCHES[_k]]
+    _s["sfx"] = []

@@ -50,9 +50,8 @@
         const el = document.querySelector("#" + g.id + " .cin");
         const n = el.textContent.replace(/\s+/g, " ").trim().length;
         el.style.fontSize = (n <= 9 ? 116 : n <= 13 ? 100 : n <= 17 ? 86 : n <= 21 ? 74 : 64) + "px";
-        const tilt = gi % 2 ? 3 : -3;
-        tl.fromTo(el, { scale: 0.6, y: 36, rotation: tilt, opacity: 0 },
-          { scale: 1, y: 0, rotation: 0, opacity: 1, duration: 0.2, ease: "back.out(2.2)" }, g.s);
+        tl.fromTo(el, { scale: 0.85, y: 16, opacity: 0 },
+          { scale: 1, y: 0, opacity: 1, duration: 0.16, ease: "power2.out" }, g.s);
         g.w.forEach(function (wd, k) {
           const word = "#" + g.id + "-w" + k;
           const fl = word + " .fl";
@@ -61,7 +60,6 @@
           tl.set(fl, { webkitTextFillColor: "#ffffff" }, g.s);
           tl.set(fl, { webkitTextFillColor: "transparent" }, on);
           tl.fromTo(word, { scale: wd[2] ? 1.2 : 1.08 }, { scale: 1, duration: wd[2] ? 0.32 : 0.18, ease: "power3.out" }, on);
-          if (wd[2]) tl.fromTo(word, { rotation: -6 }, { rotation: 0, duration: 0.32, ease: "back.out(3)" }, on);
         });
         tl.to(el, { opacity: 0, scale: 0.9, duration: 0.1, ease: "power2.in" }, g.e - 0.1);
         tl.set("#" + g.id, { opacity: 0, visibility: "hidden" }, g.e);

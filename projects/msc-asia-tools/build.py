@@ -149,9 +149,8 @@ def build_captions(spec, words):
         const el = document.querySelector("#" + g.id + " .cin");
         const n = el.textContent.replace(/\\s+/g, " ").trim().length;
         el.style.fontSize = (n <= 9 ? 116 : n <= 13 ? 100 : n <= 17 ? 86 : n <= 21 ? 74 : 64) + "px";
-        const tilt = gi % 2 ? 3 : -3;
-        tl.fromTo(el, {{ scale: 0.6, y: 36, rotation: tilt, opacity: 0 }},
-          {{ scale: 1, y: 0, rotation: 0, opacity: 1, duration: 0.2, ease: "back.out(2.2)" }}, g.s);
+        tl.fromTo(el, {{ scale: 0.85, y: 16, opacity: 0 }},
+          {{ scale: 1, y: 0, opacity: 1, duration: 0.16, ease: "power2.out" }}, g.s);
         g.w.forEach(function (wd, k) {{
           const word = "#" + g.id + "-w" + k;
           const fl = word + " .fl";
@@ -160,7 +159,6 @@ def build_captions(spec, words):
           tl.set(fl, {{ webkitTextFillColor: "#ffffff" }}, g.s);
           tl.set(fl, {{ webkitTextFillColor: "transparent" }}, on);
           tl.fromTo(word, {{ scale: wd[2] ? 1.2 : 1.08 }}, {{ scale: 1, duration: wd[2] ? 0.32 : 0.18, ease: "power3.out" }}, on);
-          if (wd[2]) tl.fromTo(word, {{ rotation: -6 }}, {{ rotation: 0, duration: 0.32, ease: "back.out(3)" }}, on);
         }});
         tl.to(el, {{ opacity: 0, scale: 0.9, duration: 0.1, ease: "power2.in" }}, g.e - 0.1);
         tl.set("#" + g.id, {{ opacity: 0, visibility: "hidden" }}, g.e);
@@ -186,7 +184,6 @@ def build_fx(spec):
     parts.append(
         f"""    <div id="hook" class="clip fxc" data-start="0" data-duration="{he}" data-track-index="0">
       <div class="hook-in center">
-        <span id="hook-pill" class="pill">{icon("ship")}<span>MSC WORLD ASIA</span></span>
         <div id="hook-l1" class="hook-line">{two_layer(hook["l1"], "big")}</div>
         <div id="hook-l2" class="hook-line">{two_layer(hook["l2"], "big gold")}</div>
         <svg id="hook-wave" class="wave" viewBox="0 0 600 40"><path d="M5 20 Q 42.5 0 80 20 T 155 20 T 230 20 T 305 20 T 380 20 T 455 20 T 530 20 T 595 20" /></svg>
@@ -200,19 +197,6 @@ def build_fx(spec):
       tl.fromTo("#hook-wave path", {{ strokeDashoffset: 700 }}, {{ strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }}, 0);
       tl.to("#hook-wave path", {{ strokeDashoffset: -700, duration: {round(he - 1.1, 2)}, ease: "none" }}, 1.1);
       tl.to("#hook .hook-in", {{ y: -260, opacity: 0, duration: 0.3, ease: "power3.in" }}, {he - 0.3});"""
-    )
-
-    # persistent location tag (top-left, outside the right action rail)
-    tag_s, tag_e = round(he, 2), round(spec["cta"]["start"] - 0.05, 2)
-    parts.append(
-        f"""    <div id="loc" class="clip" data-start="{tag_s}" data-duration="{round(tag_e - tag_s, 2)}" data-track-index="1">
-      <span class="loc-in">{icon("pin")}<span>MSC World Asia</span></span>
-    </div>"""
-    )
-    js.append(
-        f"""
-      tl.fromTo("#loc .loc-in", {{ x: -260, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }}, {tag_s});
-      tl.to("#loc .loc-in", {{ x: -260, opacity: 0, duration: 0.25, ease: "power2.in" }}, {round(tag_e - 0.25, 2)});"""
     )
 
     # info chips: slide in from the left under the location tag
@@ -354,7 +338,7 @@ def build_fx(spec):
     }}
     .loc-in .ico {{ font-size: 34px; color: #ff5a4e; }}
 
-    .chip {{ position: absolute; left: 124px; top: 350px; overflow: visible; }}
+    .chip {{ position: absolute; left: 124px; top: 280px; overflow: visible; }}
     .chip-in {{
       display: inline-flex; align-items: center; gap: 16px; padding: 10px 30px 12px 14px; border-radius: 26px;
       background: linear-gradient(180deg, #0b2b63, #06183a); border: 4px solid #17b6dc;

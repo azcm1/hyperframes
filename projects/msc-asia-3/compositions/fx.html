@@ -49,7 +49,7 @@
     }
     .loc-in .ico { font-size: 34px; color: #ff5a4e; }
 
-    .chip { position: absolute; left: 124px; top: 350px; overflow: visible; }
+    .chip { position: absolute; left: 124px; top: 280px; overflow: visible; }
     .chip-in {
       display: inline-flex; align-items: center; gap: 16px; padding: 10px 30px 12px 14px; border-radius: 26px;
       background: linear-gradient(180deg, #0b2b63, #06183a); border: 4px solid #17b6dc;
@@ -94,36 +94,9 @@
   <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-layout-allow-overflow>
     <div id="hook" class="clip fxc" data-start="0" data-duration="2.9" data-track-index="0">
       <div class="hook-in center">
-        <span id="hook-pill" class="pill"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 15h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H7.4a2 2 0 0 1-1.8-1.1z"/><path d="M6 15V9.5h12V15"/><path d="M9 9.5V6h6v3.5"/><path d="M11 6V3h2v3"/></svg><span>MSC WORLD ASIA</span></span>
         <div id="hook-l1" class="hook-line"><span class="tt big" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>نزلنا ٨ أدوار</span><span class="fl">نزلنا ٨ أدوار</span></span></div>
         <div id="hook-l2" class="hook-line"><span class="tt big gold" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>بثواني!</span><span class="fl">بثواني!</span></span></div>
         <svg id="hook-wave" class="wave" viewBox="0 0 600 40"><path d="M5 20 Q 42.5 0 80 20 T 155 20 T 230 20 T 305 20 T 380 20 T 455 20 T 530 20 T 595 20" /></svg>
-      </div>
-    </div>
-    <div id="loc" class="clip" data-start="2.9" data-duration="19.95" data-track-index="1">
-      <span class="loc-in"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z"/><circle cx="12" cy="9.8" r="2.6" fill="#06183a"/></svg><span>MSC World Asia</span></span>
-    </div>
-    <div id="chip0" class="clip chip" data-start="3.4" data-duration="2.1" data-track-index="2">
-      <span class="chip-in"><svg class="ico chip-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z"/><circle cx="12" cy="9.8" r="2.6" fill="#06183a"/></svg><span class="chip-t" dir="auto">The Spiral</span></span>
-    </div>
-    <div id="chip1" class="clip chip" data-start="9.4" data-duration="2.6" data-track-index="2">
-      <span class="chip-in"><svg class="ico chip-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 15h18l-2.6 5.2a2 2 0 0 1-1.8 1.1H7.4a2 2 0 0 1-1.8-1.1z"/><path d="M6 15V9.5h12V15"/><path d="M9 9.5V6h6v3.5"/><path d="M11 6V3h2v3"/></svg><span class="chip-t" dir="auto">نزول من الدور الثامن</span></span>
-    </div>
-    <div id="chip2" class="clip chip" data-start="17.1" data-duration="3.2" data-track-index="2">
-      <span class="chip-in"><svg class="ico chip-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/></svg><span class="chip-t" dir="auto">تهدئة بالنهاية</span></span>
-    </div>
-    <div id="stamp0" class="clip fxc stamp" data-start="12.45" data-duration="1.25" data-track-index="3" style="top: 560px">
-      <div class="stamp-in center"><span class="tt huge red" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>الوزن!!</span><span class="fl">الوزن!!</span></span></div>
-    </div>
-    <div id="stamp1" class="clip fxc stamp" data-start="21.5" data-duration="1.4" data-track-index="3" style="top: 560px">
-      <div class="stamp-in center"><span class="tt huge gold" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>من فوق لتحت!</span><span class="fl">من فوق لتحت!</span></span></div>
-    </div>
-    <div id="meter" class="clip" data-start="5.6" data-duration="10.4" data-track-index="4">
-      <div class="meter-in">
-        <div class="meter-lbl"><span class="tt small" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>السرعة</span><span class="fl">السرعة</span></span></div>
-        <div class="meter-bar"><div id="meter-fill"></div><div class="meter-ticks"></div></div>
-        <div class="meter-icon"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1 4 13.5h6.5L9 23l10-13h-6.6z"/></svg></div>
-        <div id="meter-max" class="meter-max"><span class="tt small red" dir="rtl"><span class="st" aria-hidden="true" data-layout-ignore>جنونية!</span><span class="fl">جنونية!</span></span></div>
       </div>
     </div>
     <div id="cta" class="clip fxc" data-start="22.9" data-duration="2.55" data-track-index="5">
@@ -142,36 +115,6 @@
       tl.fromTo("#hook-wave path", { strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.out" }, 0);
       tl.to("#hook-wave path", { strokeDashoffset: -700, duration: 1.8, ease: "none" }, 1.1);
       tl.to("#hook .hook-in", { y: -260, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.6);
-      tl.fromTo("#loc .loc-in", { x: -260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 2.9);
-      tl.to("#loc .loc-in", { x: -260, opacity: 0, duration: 0.25, ease: "power2.in" }, 22.6);
-      tl.fromTo("#chip0 .chip-in", { x: -520, rotation: -4 }, { x: 0, rotation: 0, duration: 0.42, ease: "back.out(1.6)" }, 3.4);
-      tl.fromTo("#chip0 .chip-ico", { scale: 0.4, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(3)" }, 3.52);
-      tl.to("#chip0 .chip-in", { x: -520, duration: 0.28, ease: "power3.in" }, 5.22);
-      tl.fromTo("#chip1 .chip-in", { x: -520, rotation: -4 }, { x: 0, rotation: 0, duration: 0.42, ease: "back.out(1.6)" }, 9.4);
-      tl.fromTo("#chip1 .chip-ico", { scale: 0.4, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(3)" }, 9.52);
-      tl.to("#chip1 .chip-in", { x: -520, duration: 0.28, ease: "power3.in" }, 11.72);
-      tl.fromTo("#chip2 .chip-in", { x: -520, rotation: -4 }, { x: 0, rotation: 0, duration: 0.42, ease: "back.out(1.6)" }, 17.1);
-      tl.fromTo("#chip2 .chip-ico", { scale: 0.4, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(3)" }, 17.220000000000002);
-      tl.to("#chip2 .chip-in", { x: -520, duration: 0.28, ease: "power3.in" }, 20.02);
-      tl.fromTo("#stamp0 .stamp-in", { scale: 2.4, rotation: -14, opacity: 0 }, { scale: 1, rotation: -7, opacity: 1, duration: 0.28, ease: "power4.out" }, 12.45);
-      tl.fromTo("#stamp0 .stamp-in", { x: -14 }, { x: 0, duration: 0.24, ease: "rough({ strength: 3, points: 8, randomize: false })" }, 12.729999999999999);
-      tl.to("#stamp0 .stamp-in", { scale: 1.06, duration: 0.65, ease: "none" }, 12.75);
-      tl.to("#stamp0 .stamp-in", { scale: 0.6, opacity: 0, duration: 0.18, ease: "power2.in" }, 13.52);
-      tl.fromTo("#stamp1 .stamp-in", { scale: 2.4, rotation: 10, opacity: 0 }, { scale: 1, rotation: 5, opacity: 1, duration: 0.28, ease: "power4.out" }, 21.5);
-      tl.fromTo("#stamp1 .stamp-in", { x: -14 }, { x: 0, duration: 0.24, ease: "rough({ strength: 3, points: 8, randomize: false })" }, 21.78);
-      tl.to("#stamp1 .stamp-in", { scale: 1.06, duration: 0.8, ease: "none" }, 21.8);
-      tl.to("#stamp1 .stamp-in", { scale: 0.6, opacity: 0, duration: 0.18, ease: "power2.in" }, 22.72);
-      tl.fromTo("#meter .meter-in", { x: -240 }, { x: 0, duration: 0.45, ease: "back.out(1.6)" }, 5.6);
-      tl.set("#meter-fill", { scaleY: 0.04 }, 5.6);
-      tl.to("#meter-fill", { scaleY: 1.0, duration: 1.32, ease: "power1.inOut" }, 6.05);
-      tl.to("#meter-fill", { scaleY: 0.85, duration: 2.03, ease: "power1.inOut" }, 7.37);
-      tl.to("#meter-fill", { scaleY: 1.0, duration: 1.97, ease: "power1.inOut" }, 9.4);
-      tl.to("#meter-fill", { scaleY: 0.7, duration: 2.63, ease: "power1.inOut" }, 11.37);
-      tl.to("#meter-fill", { scaleY: 0.4, duration: 1.6, ease: "power1.inOut" }, 14.0);
-      tl.fromTo("#meter-max", { scale: 0, rotation: -15 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, 7.37);
-      tl.to("#meter-max", { scale: 0, duration: 0.2, ease: "power2.in" }, 9.17);
-      tl.fromTo("#meter .meter-in", { x: 0 }, { immediateRender: false, x: 10, duration: 0.06, ease: "none", yoyo: true, repeat: 7 }, 7.37);
-      tl.to("#meter .meter-in", { x: -240, duration: 0.3, ease: "power3.in" }, 15.7);
       tl.fromTo("#cta-l1", { y: -200, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 22.9);
       tl.fromTo("#cta-l2", { scale: 0, rotation: 4 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, 23.2);
       tl.fromTo("#cta-arrow", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 23.5);
