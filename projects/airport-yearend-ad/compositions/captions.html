@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Cairo";
+      src: url("assets/fonts/cairo-arabic.woff2") format("woff2");
+      font-weight: 200 1000;
+      unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+    }
+    @font-face {
+      font-family: "Cairo";
+      src: url("assets/fonts/cairo-latin.woff2") format("woff2");
+      font-weight: 200 1000;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Cairo", sans-serif;
+      direction: rtl;
+      pointer-events: none;
+    }
+    .cap {
+      position: absolute;
+      left: 0;
+      top: 1295px;
+      width: 1080px;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-t {
+      display: inline-block;
+      padding: 6px 34px 14px;
+      border-radius: 26px;
+      background: rgba(26, 3, 10, 0.72);
+      color: #fff;
+      font-size: 70px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .cap-t b {
+      color: #f6c445;
+      font-weight: 900;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap0" class="cap clip" data-start="0.00" data-duration="0.8"><span id="cap0-t" class="cap-t">والآن دخلنا</span></div>
+    <div id="cap1" class="cap clip" data-start="0.80" data-duration="0.7"><span id="cap1-t" class="cap-t">تطبيق المطار</span></div>
+    <div id="cap2" class="cap clip" data-start="1.50" data-duration="1.09"><span id="cap2-t" class="cap-t">وخلّونا نشوف الخصومات</span></div>
+    <div id="cap3" class="cap clip" data-start="2.59" data-duration="1.76"><span id="cap3-t" class="cap-t">الفنادق عليها خصم</span></div>
+    <div id="cap4" class="cap clip" data-start="4.35" data-duration="1.22"><span id="cap4-t" class="cap-t">يوصل إلى <b>٢٠٪</b></span></div>
+    <div id="cap5" class="cap clip" data-start="5.57" data-duration="0.81"><span id="cap5-t" class="cap-t">متخيّلين؟</span></div>
+    <div id="cap6" class="cap clip" data-start="6.45" data-duration="0.9"><span id="cap6-t" class="cap-t">والطيران بعد</span></div>
+    <div id="cap7" class="cap clip" data-start="7.35" data-duration="0.45"><span id="cap7-t" class="cap-t">عليه خصم</span></div>
+    <div id="cap8" class="cap clip" data-start="7.80" data-duration="1.38"><span id="cap8-t" class="cap-t">يوصل إلى <b>١٠٪</b></span></div>
+    <div id="cap9" class="cap clip" data-start="9.28" data-duration="0.62"><span id="cap9-t" class="cap-t">ولا تدوّرون</span></div>
+    <div id="cap10" class="cap clip" data-start="9.90" data-duration="0.65"><span id="cap10-t" class="cap-t"><b>كود</b> الخصم</span></div>
+    <div id="cap11" class="cap clip" data-start="10.55" data-duration="0.83"><span id="cap11-t" class="cap-t">ترى الخصم مفعّل</span></div>
+    <div id="cap12" class="cap clip" data-start="11.38" data-duration="0.91"><span id="cap12-t" class="cap-t">في تطبيق المطار</span></div>
+    <div id="cap13" class="cap clip" data-start="12.33" data-duration="0.88"><span id="cap13-t" class="cap-t"><b>على طول!</b></span></div>
+    <div id="cap14" class="cap clip" data-start="13.24" data-duration="0.61"><span id="cap14-t" class="cap-t">باختصار</span></div>
+    <div id="cap15" class="cap clip" data-start="13.85" data-duration="0.75"><span id="cap15-t" class="cap-t">نهاية السنة</span></div>
+    <div id="cap16" class="cap clip" data-start="14.60" data-duration="0.75"><span id="cap16-t" class="cap-t">بخصم</span></div>
+    <div id="cap17" class="cap clip" data-start="15.35" data-duration="0.93"><span id="cap17-t" class="cap-t"><b>ما تتخيّله!</b></span></div>
+    <div id="cap18" class="cap clip" data-start="16.32" data-duration="0.76"><span id="cap18-t" class="cap-t">لا تفوتونها!</span></div>
+    <div id="cap19" class="cap clip" data-start="17.08" data-duration="1.22"><span id="cap19-t" class="cap-t">وافتحوا <b>تطبيق المطار</b></span></div>
+    <div id="cap20" class="cap clip" data-start="18.30" data-duration="0.65"><span id="cap20-t" class="cap-t">ولا تفوتون</span></div>
+    <div id="cap21" class="cap clip" data-start="18.95" data-duration="1.27"><span id="cap21-t" class="cap-t"><b>عروض نهاية السنة</b></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap0-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 0.00);
+    tl.fromTo("#cap1-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 0.80);
+    tl.fromTo("#cap2-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 1.50);
+    tl.fromTo("#cap3-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 2.59);
+    tl.fromTo("#cap4-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 4.35);
+    tl.fromTo("#cap5-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 5.57);
+    tl.fromTo("#cap6-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 6.45);
+    tl.fromTo("#cap7-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 7.35);
+    tl.fromTo("#cap8-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 7.80);
+    tl.fromTo("#cap9-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 9.28);
+    tl.fromTo("#cap10-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 9.90);
+    tl.fromTo("#cap11-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 10.55);
+    tl.fromTo("#cap12-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 11.38);
+    tl.fromTo("#cap13-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 12.33);
+    tl.fromTo("#cap14-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 13.24);
+    tl.fromTo("#cap15-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 13.85);
+    tl.fromTo("#cap16-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 14.60);
+    tl.fromTo("#cap17-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 15.35);
+    tl.fromTo("#cap18-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 16.32);
+    tl.fromTo("#cap19-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 17.08);
+    tl.fromTo("#cap20-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 18.30);
+    tl.fromTo("#cap21-t", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" }, 18.95);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

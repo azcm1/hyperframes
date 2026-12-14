@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #app2-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(110% 70% at 50% 40%, #5a0f26 0%, #33061a 60%, #1a0208 100%);
+    }
+    #app2-phone {
+      position: absolute;
+      left: 153px;
+      top: 150px;
+      width: 774px;
+      height: 1360px;
+      border-radius: 54px;
+      overflow: hidden;
+      border: 6px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+      background: #fff;
+    }
+    #app2-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+  <div id="root" data-composition-id="app2" data-width="1080" data-height="1920">
+    <div id="app2-bg"></div>
+    <div id="app2-phone">
+      <video id="app2-video" class="clip" src="assets/video/app.mp4" data-start="0" data-duration="1.81" data-media-start="6.2" muted playsinline></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#app2-phone", { y: 140, scale: 0.9, rotation: 2 }, { y: 0, scale: 1, rotation: 0, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#app2-phone", { scale: 1 }, { scale: 1.04, immediateRender: false, duration: 1.81, ease: "none" }, 0.4);
+    window.__timelines["app2"] = tl;
+  </script>
+</template>
