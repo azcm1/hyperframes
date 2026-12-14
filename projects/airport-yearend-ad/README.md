@@ -1,7 +1,7 @@
 # إعلان تطبيق المطار — عروض نهاية السنة
 
-Vertical 1080×1920, 26 s. Source footage is not committed (`assets/video/` is ignored):
-the talking-head takes are cut from `VID_20261214_152600_185_02_17.mp4` and the app
+Vertical 1080×1920, 27.55 s. Source footage is not committed (`assets/video/` is ignored):
+the intro is cut from `VID_20261214_152218_182_02_17.mp4` (46.30–50.85 s), the other talking-head takes from `VID_20261214_152600_185_02_17.mp4` and the app
 footage from `ScreenRecording_12-14-2026.15-32-25_1.mp4` (release `cc1212` in `azcm1/cc1212-footage.`).
 
 | Clip      | Source window (s) | Line                                                         |
