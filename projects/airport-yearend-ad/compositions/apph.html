@@ -35,12 +35,13 @@
   <div id="root" data-composition-id="apph" data-width="1080" data-height="1920">
     <div id="apph-bg"></div>
     <div id="apph-phone">
-      <video id="apph-video" class="clip" src="assets/video/app-hotels.mp4" data-start="0" data-duration="2.86" data-media-start="0.8" muted playsinline></video>
+      <video id="apph-video" class="clip" src="assets/video/app-hotels.mp4" data-start="0" data-duration="2.55" data-media-start="0.8" muted playsinline></video>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#apph-phone", { scale: 1.02 }, { scale: 1.06, duration: 2.86, ease: "none" }, 0);
+    tl.fromTo("#apph-phone", { y: 140, scale: 0.9, rotation: 2 }, { y: 0, scale: 1, rotation: 0, duration: 0.4, ease: "power3.out" }, 0);
+    tl.fromTo("#apph-phone", { scale: 1 }, { scale: 1.04, immediateRender: false, duration: 2.15, ease: "none" }, 0.4);
     window.__timelines["apph"] = tl;
   </script>
 </template>

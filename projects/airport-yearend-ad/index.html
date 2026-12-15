@@ -73,64 +73,54 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="27.55"
+      data-duration="20.5"
       data-width="1080"
       data-height="1920"
     >
       <div id="stage-ground"></div>
 
-      <!-- Talking head: the chosen takes of cam2, cut back to back -->
+      <!-- Talking head: chosen takes, cut back to back -->
       <div id="cam">
         <img id="i-intro" class="clip" src="assets/img/intro-still.jpg" alt="" data-start="0" data-duration="0.35" data-track-index="1" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1" />
-        <video id="v-intro" class="clip" src="assets/video/z-intro.mp4" data-start="0.35" data-duration="4.2" data-media-start="0.35" data-track-index="1" muted playsinline style="z-index: 1"></video>
-        <video id="v-hotels" class="clip" src="assets/video/a-hotels.mp4" data-start="4.55" data-duration="6.4" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
-        <video id="v-flights" class="clip" src="assets/video/b-flights.mp4" data-start="10.95" data-duration="2.82" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
-        <video id="v-nocode" class="clip" src="assets/video/c1-nocode.mp4" data-start="13.77" data-duration="3.09" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
-        <video id="v-ontime" class="clip" src="assets/video/c2-ontime.mp4" data-start="16.86" data-duration="0.92" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
-        <video id="v-yearend" class="clip" src="assets/video/d-yearend.mp4" data-start="17.78" data-duration="3.07" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
-        <video id="v-cta" class="clip" src="assets/video/e-cta.mp4" data-start="20.85" data-duration="3.97" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
+        <video id="v-intro" class="clip" src="assets/video/z-intro.mp4" data-start="0.35" data-duration="4" data-media-start="0.35" data-track-index="1" muted playsinline style="z-index: 1"></video>
+        <video id="v-hotels" class="clip" src="assets/video/a-hotels.mp4" data-start="4.35" data-duration="3.1" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
+        <video id="v-flights" class="clip" src="assets/video/b-flights.mp4" data-start="7.45" data-duration="2.62" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
+        <video id="v-nocode" class="clip" src="assets/video/c1-nocode.mp4" data-start="10.07" data-duration="3.09" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
+        <video id="v-ontime" class="clip" src="assets/video/c2-ontime.mp4" data-start="13.16" data-duration="0.92" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
+        <video id="v-yearend" class="clip" src="assets/video/d-yearend.mp4" data-start="14.08" data-duration="2.47" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
+        <video id="v-cta" class="clip" src="assets/video/e-cta.mp4" data-start="16.55" data-duration="3.94" data-track-index="1" playsinline data-has-audio="true" style="z-index: 1"></video>
       </div>
 
-      <!-- Scenes -->
-      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.55" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="app1" data-composition-id="app1" data-composition-src="compositions/app1.html" data-start="5.65" data-duration="1.49" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="apph" data-composition-id="apph" data-composition-src="compositions/apph.html" data-start="7.14" data-duration="2.86" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="appf" data-composition-id="appf" data-composition-src="compositions/appf.html" data-start="11.5" data-duration="2.27" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="app2" data-composition-id="app2" data-composition-src="compositions/app2.html" data-start="15.05" data-duration="1.81" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="24.82" data-duration="2.73" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="badges" data-composition-id="badges" data-composition-src="compositions/badges.html" data-start="4.55" data-duration="12.4" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 8"></div>
-      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="4.55" data-duration="20.27" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 9"></div>
+      <!-- Scenes: intro text, app cutaways (hotels, flights, offers), banners, captions -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.35" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="apph" data-composition-id="apph" data-composition-src="compositions/apph.html" data-start="4.9" data-duration="2.55" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="appf" data-composition-id="appf" data-composition-src="compositions/appf.html" data-start="8.0" data-duration="2.07" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="app2" data-composition-id="app2" data-composition-src="compositions/app2.html" data-start="11.35" data-duration="1.81" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <div id="badges" data-composition-id="badges" data-composition-src="compositions/badges.html" data-start="4.35" data-duration="8.9" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 8"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="4.35" data-duration="16.14" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 9"></div>
 
-      <audio id="a-intro" class="clip" src="assets/video/z-intro.m4a" data-start="0" data-duration="4.55" data-track-index="9" data-volume="1"></audio>
-
-      <!-- Sound effects, each on a visible action -->
-      <audio id="sfx-impact" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="3.22" data-duration="1.4" data-track-index="11" data-volume="0.55" data-fade-out="0.4"></audio>
-      <audio id="sfx-wh-1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.45" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
-      <audio id="sfx-wh-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.55" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
-      <audio id="sfx-pop-20" class="clip" src="assets/sfx/pop.mp3" data-start="9.43" data-duration="0.72" data-track-index="10" data-volume="0.45"></audio>
-      <audio id="sfx-pop-10" class="clip" src="assets/sfx/pop.mp3" data-start="12.79" data-duration="0.72" data-track-index="10" data-volume="0.45"></audio>
-      <audio id="sfx-pop-code" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.47" data-duration="0.37" data-track-index="11" data-volume="0.5"></audio>
-      <audio id="sfx-wh-5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.42" data-duration="0.57" data-track-index="13" data-volume="0.3"></audio>
-      <audio id="sfx-wh-3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="14.95" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
-      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="19.91" data-duration="1.5" data-track-index="11" data-volume="0.3" data-fade-out="0.4"></audio>
-      <audio id="sfx-wh-4" class="clip" src="assets/sfx/whoosh.mp3" data-start="24.73" data-duration="0.57" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-sparkle-2" class="clip" src="assets/sfx/sparkle.mp3" data-start="25.3" data-duration="1.8" data-track-index="11" data-volume="0.3" data-fade-out="0.5"></audio>
+      <!-- Intro voice (J-cut under the first still) and sound effects -->
+      <audio id="a-intro" class="clip" src="assets/video/z-intro.m4a" data-start="0" data-duration="4.35" data-track-index="9" data-volume="1"></audio>
+      <audio id="sfx-impact" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="3.22" data-duration="1.1" data-track-index="11" data-volume="0.5" data-fade-out="0.4"></audio>
+      <audio id="sfx-wh-1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="4.82" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx-pop-20" class="clip" src="assets/sfx/pop.mp3" data-start="5.42" data-duration="0.72" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="sfx-wh-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.92" data-duration="0.57" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sfx-pop-10" class="clip" src="assets/sfx/pop.mp3" data-start="8.42" data-duration="0.72" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="sfx-pop-code" class="clip" src="assets/sfx/click-soft.mp3" data-start="10.79" data-duration="0.37" data-track-index="11" data-volume="0.5"></audio>
+      <audio id="sfx-wh-3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.27" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="15.64" data-duration="1.5" data-track-index="11" data-volume="0.3" data-fade-out="0.4"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      // Jump punch-ins on emphasis (hard cuts, the face stays the anchor)
+      // Punch-ins on emphasis; the face stays the anchor and nothing is drawn over it
       tl.set("#cam", { scale: 1 }, 0);
       tl.fromTo("#cam", { scale: 1 }, { scale: 1.08, duration: 0.3, ease: "power3.out", immediateRender: false }, 3.22); // "عروض"
-      tl.set("#cam", { scale: 1 }, 4.55);
-      tl.set("#cam", { scale: 1.12 }, 10.12); // "متخيّلين؟"
-      tl.set("#cam", { scale: 1 }, 10.95);
-      tl.set("#cam", { scale: 1.1 }, 12.81); // "١٠٪"
-      tl.set("#cam", { scale: 1 }, 13.77);
-      tl.set("#cam", { scale: 1.14 }, 16.86); // "على طول!"
-      tl.set("#cam", { scale: 1 }, 17.78);
-      tl.fromTo("#cam", { scale: 1 }, { scale: 1.16, duration: 0.5, ease: "power3.out" }, 19.91); // "ما تتخيّله"
-      tl.set("#cam", { scale: 1.06 }, 20.85);
-      tl.to("#cam", { scale: 1.0, duration: 3.9, ease: "none" }, 20.85);
+      tl.set("#cam", { scale: 1 }, 4.35);
+      tl.set("#cam", { scale: 1.14 }, 13.16); // "على طول!"
+      tl.set("#cam", { scale: 1 }, 14.08);
+      tl.fromTo("#cam", { scale: 1 }, { scale: 1.16, duration: 0.5, ease: "power3.out", immediateRender: false }, 15.64); // "ما تتخيّله"
+      tl.set("#cam", { scale: 1.06 }, 16.55);
+      tl.to("#cam", { scale: 1.0, duration: 3.9, ease: "none" }, 16.55);
       window.__timelines["main"] = tl;
     </script>
   </body>

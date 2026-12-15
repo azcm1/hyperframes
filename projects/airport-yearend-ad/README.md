@@ -1,16 +1,20 @@
 # إعلان تطبيق المطار — عروض نهاية السنة
 
-Vertical 1080×1920, 27.55 s. Source footage is not committed (`assets/video/` is ignored):
-the intro is cut from `VID_20261214_152218_182_02_17.mp4` (46.30–50.85 s), the other talking-head takes from `VID_20261214_152600_185_02_17.mp4` and the app
-footage from `ScreenRecording_12-14-2026.15-32-25_1.mp4` (release `cc1212` in `azcm1/cc1212-footage.`).
+Vertical 1080×1920, 20.5 s, no end card. Source footage is not committed (`assets/video/` is ignored).
 
-| Clip      | Source window (s) | Line                                                         |
-| --------- | ----------------- | ------------------------------------------------------------ |
-| a-hotels  | 12.55–18.95       | والآن دخلنا تطبيق المطار… الفنادق… ٢٠٪ متخيّلين؟             |
-| b-flights | 35.58–38.40       | والطيران بعد عليه خصم يوصل إلى ١٠٪                           |
-| c1-nocode | 104.88–107.97     | ولا تدوّرون كود الخصم ترى الخصم مفعّل في تطبيق المطار        |
-| c2-ontime | 111.33–112.25     | على طول                                                      |
-| d-yearend | 137.88–140.95     | باختصار نهاية السنة بخصم ما تتخيّله                          |
-| e-cta     | 149.98–153.95     | لا تفوتونها وافتحوا تطبيق المطار ولا تفوتون عروض نهاية السنة |
+| Clip      | Source              | Window (s)    | Line                                                         |
+| --------- | ------------------- | ------------- | ------------------------------------------------------------ |
+| z-intro   | VID_20261214_152218 | 46.30–50.65   | البرد جا… والسنة خلصت… بس ختامها عروض                        |
+| a-hotels  | VID_20261214_152600 | 15.10–18.20   | الفنادق عليها خصم يوصل إلى ٢٠٪                               |
+| b-flights | VID_20261214_152600 | 35.58–38.20   | والطيران بعد عليه خصم يوصل إلى ١٠٪                           |
+| c1-nocode | VID_20261214_152600 | 104.88–107.97 | ولا تدوّرون كود الخصم ترى الخصم مفعّل في تطبيق المطار        |
+| c2-ontime | VID_20261214_152600 | 111.33–112.25 | على طول                                                      |
+| d-yearend | VID_20261214_152600 | 138.48–140.95 | نهاية السنة بخصم ما تتخيّله                                  |
+| e-cta     | VID_20261214_152600 | 149.98–153.92 | لا تفوتونها وافتحوا تطبيق المطار ولا تفوتون عروض نهاية السنة |
 
-App recordings: `app.mp4` from the 12-14 screen recording (`crop=726:1276:0:0`, 900×1582); `app-hotels.mp4` and `app-flights.mp4` from the 12-15 recordings 10-30-32 and 10-29-06 (`crop=1154:2034:0:0`, 900×1586).
+App footage: `app-hotels.mp4` / `app-flights.mp4` from the 12-15 screen recordings 10-30-32 / 10-29-06
+(`crop=1154:2034:0:0`, 900×1586); `app.mp4` (offers grid) from the 12-14 recording (`crop=726:1276:0:0`).
+
+Layout rule: nothing is drawn over the presenter's face. Measured chin line is ≈1100 px
+(≈1320 px when he leans in at the end of the intro), so captions start at 1330 px and the
+banners / "بدون كود" badge at 1490 px.
