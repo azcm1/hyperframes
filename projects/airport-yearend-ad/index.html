@@ -48,6 +48,18 @@
         overflow: hidden;
         font-family: "Cairo", sans-serif;
       }
+      #logo {
+        position: absolute;
+        top: 184px;
+        right: 44px;
+        padding: 14px 22px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        width: 254px;
+        height: auto;
+        z-index: 20;
+      }
       #stage-ground {
         position: absolute;
         inset: 0;
@@ -79,6 +91,9 @@
     >
       <div id="stage-ground"></div>
 
+      <!-- App logo, top-right for the whole ad -->
+      <img id="logo" class="clip" src="assets/img/logo-almatar.png" alt="المطار" data-start="0" data-duration="24.82" data-track-index="6" />
+
       <!-- Talking head: the chosen takes of cam2, cut back to back -->
       <div id="cam">
         <img id="i-intro" class="clip" src="assets/img/intro-still.jpg" alt="" data-start="0" data-duration="0.35" data-track-index="1" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1" />
@@ -96,7 +111,6 @@
       <div id="app1" data-composition-id="app1" data-composition-src="compositions/app1.html" data-start="5.65" data-duration="1.49" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
       <div id="apph" data-composition-id="apph" data-composition-src="compositions/apph.html" data-start="7.14" data-duration="2.86" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
       <div id="appf" data-composition-id="appf" data-composition-src="compositions/appf.html" data-start="11.5" data-duration="2.27" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
-      <div id="app2" data-composition-id="app2" data-composition-src="compositions/app2.html" data-start="15.05" data-duration="1.81" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
       <div id="badges" data-composition-id="badges" data-composition-src="compositions/badges.html" data-start="4.55" data-duration="12.4" data-track-index="4" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 8"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="4.55" data-duration="20.27" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 9"></div>
 
@@ -110,8 +124,7 @@
       <audio id="sfx-pop-10" class="clip" src="assets/sfx/pop.mp3" data-start="11.57" data-duration="0.72" data-track-index="10" data-volume="0.45"></audio>
       <audio id="sfx-pop-code" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.47" data-duration="0.37" data-track-index="11" data-volume="0.5"></audio>
       <audio id="sfx-wh-5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.42" data-duration="0.57" data-track-index="13" data-volume="0.3"></audio>
-      <audio id="sfx-wh-3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="14.95" data-duration="0.57" data-track-index="12" data-volume="0.3"></audio>
-      <audio id="sfx-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="19.91" data-duration="1.5" data-track-index="11" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="sfx-soft" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="19.86" data-duration="0.57" data-track-index="11" data-volume="0.15"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
