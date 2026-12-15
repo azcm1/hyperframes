@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #apph-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(110% 70% at 50% 40%, #5a0f26 0%, #33061a 60%, #1a0208 100%);
+    }
+    #apph-phone {
+      position: absolute;
+      left: 153px;
+      top: 150px;
+      width: 774px;
+      height: 1360px;
+      border-radius: 54px;
+      overflow: hidden;
+      border: 6px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+      background: #fff;
+    }
+    #apph-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0%;
+    }
+  </style>
+  <div id="root" data-composition-id="apph" data-width="1080" data-height="1920">
+    <div id="apph-bg"></div>
+    <div id="apph-phone">
+      <video id="apph-video" class="clip" src="assets/video/app-hotels.mp4" data-start="0" data-duration="2.86" data-media-start="0.8" muted playsinline></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#apph-phone", { scale: 1.02 }, { scale: 1.06, duration: 2.86, ease: "none" }, 0);
+    window.__timelines["apph"] = tl;
+  </script>
+</template>

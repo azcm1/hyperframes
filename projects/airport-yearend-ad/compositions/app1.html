@@ -34,13 +34,13 @@
   <div id="root" data-composition-id="app1" data-width="1080" data-height="1920">
     <div id="app1-bg"></div>
     <div id="app1-phone">
-      <video id="app1-video" class="clip" src="assets/video/app.mp4" data-start="0" data-duration="4.35" data-media-start="0" muted playsinline></video>
+      <video id="app1-video" class="clip" src="assets/video/app.mp4" data-start="0" data-duration="1.49" data-media-start="0" muted playsinline></video>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#app1-phone", { y: 140, scale: 0.9, rotation: 2 }, { y: 0, scale: 1, rotation: 0, duration: 0.4, ease: "power3.out" }, 0);
-    tl.fromTo("#app1-phone", { scale: 1 }, { scale: 1.04, immediateRender: false, duration: 4.35, ease: "none" }, 0.4);
+    tl.fromTo("#app1-phone", { scale: 1 }, { scale: 1.04, immediateRender: false, duration: 1.09, ease: "none" }, 0.4);
     window.__timelines["app1"] = tl;
   </script>
 </template>

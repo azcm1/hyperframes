@@ -13,4 +13,4 @@ footage from `ScreenRecording_12-14-2026.15-32-25_1.mp4` (release `cc1212` in `a
 | d-yearend | 137.88–140.95     | باختصار نهاية السنة بخصم ما تتخيّله                          |
 | e-cta     | 149.98–153.95     | لا تفوتونها وافتحوا تطبيق المطار ولا تفوتون عروض نهاية السنة |
 
-App recording: cropped to `crop=726:1276:0:0`, scaled to 900×1582.
+App recordings: `app.mp4` from the 12-14 screen recording (`crop=726:1276:0:0`, 900×1582); `app-hotels.mp4` and `app-flights.mp4` from the 12-15 recordings 10-30-32 and 10-29-06 (`crop=1154:2034:0:0`, 900×1586).
