@@ -71,13 +71,13 @@
     }
   </style>
   <div id="root" data-composition-id="badges" data-width="1080" data-height="1920">
-    <div id="b20" class="bdg clip" data-start="1.05" data-duration="2.05">
+    <div id="b20" class="bdg clip" data-start="3.0" data-duration="2.6">
       <img id="b20-card" class="bdg-banner" src="assets/img/banner-hotels.png" alt="ختامها عروض: خصم يصل إلى ٢٠٪ على الفنادق" />
     </div>
-    <div id="b10" class="bdg clip" data-start="4.05" data-duration="1.65">
+    <div id="b10" class="bdg clip" data-start="7.0" data-duration="2.2">
       <img id="b10-card" class="bdg-banner" src="assets/img/banner-flights.png" alt="ختامها عروض: خصم يصل إلى ١٠٪ على الطيران" />
     </div>
-    <div id="bcode" class="bdg clip" data-start="6.44" data-duration="2.35">
+    <div id="bcode" class="bdg clip" data-start="9.9" data-duration="2.41">
       <div id="bcode-card" class="bdg-card">
         <div class="bdg-num">بدون كود</div>
         <div class="bdg-sub">الخصم مفعّل في التطبيق</div>
@@ -94,9 +94,9 @@
       tl.fromTo(sel, { x: -260, opacity: 0, scale: 0.92 }, { x: 0, opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, at);
       tl.to(sel, { x: 220, opacity: 0, duration: 0.18, ease: "power2.in" }, end - 0.19);
     };
-    slide("#b20-card", 1.05, 3.1);
-    slide("#b10-card", 4.05, 5.7);
-    pop("#bcode-card", 6.44, 8.79);
+    slide("#b20-card", 3.0, 5.6);
+    slide("#b10-card", 7.0, 9.2);
+    pop("#bcode-card", 9.9, 12.31);
     window.__timelines["badges"] = tl;
   </script>
 </template>
