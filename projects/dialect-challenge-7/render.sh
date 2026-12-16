@@ -1,0 +1,1 @@
+for n in "$@"; do (cd /home/user/dialect7/v_$n && npx -y hyperframes render -q looks --max-bitrate 8M -o /home/user/dialect7/out/dialect-$n.mp4 > /home/user/dialect7/render_$n.log 2>&1; echo "$n EXIT $? $(ffprobe -v error -show_entries format=duration -of csv=p=0 /home/user/dialect7/out/dialect-$n.mp4)"); done
