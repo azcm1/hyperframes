@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>١٠٠ فكرة تفاعلية – فعالية وايف ميديا</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2DC4CE;--teal2:#1a9ea7;--bg:#050708;--card:#0e1315;--line:#1f2a2d;--txt:#eef6f7;--mut:#9fb3b6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Tajawal,system-ui,sans-serif;line-height:1.65}
+header{max-width:1100px;margin:auto;padding:52px 20px 20px}
+.tag{color:var(--teal);font-weight:700;font-size:14px}
+h1{font-size:clamp(30px,5vw,46px);margin:6px 0 8px;line-height:1.25}
+header p{color:var(--mut);margin:0;max-width:720px;font-size:17px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(5,7,8,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:auto;padding:12px 20px;display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:#0d1719;color:var(--txt);padding:5px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:#032;border-color:var(--teal);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{font:inherit;flex:1;min-width:200px;background:#0d1719;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px}
+.count{color:var(--mut);font-size:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:7px 14px;background:var(--teal);color:#032;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal2)}
+main{max-width:1100px;margin:auto;padding:20px 20px 80px}
+.sec h2{font-size:22px;margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.sec h2 span{font-size:13px;color:var(--mut);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative;display:flex;flex-direction:column;gap:6px}
+.idea.fav{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.idea .top{display:flex;gap:10px;align-items:flex-start}
+.idea .n{flex:none;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums;min-width:30px}
+.idea h3{margin:0;font-size:17px;line-height:1.4;flex:1}
+.idea p{margin:0;color:#cbdcdf;font-size:15px}
+.idea .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.pill{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.star{background:none;border:0;cursor:pointer;font-size:20px;color:#55686b;padding:0 2px;line-height:1}
+.idea.fav .star{color:var(--teal)}
+.star:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.empty{color:var(--mut);text-align:center;padding:40px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--teal);color:#032;font-weight:700;padding:8px 16px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">WAVE MEDIA · 10TH ANNIVERSARY · #مدانا_أكبر</div>
+  <h1>١٠٠ فكرة تفاعلية لمقابلات تيك توك</h1>
+  <p>مبنية على بريف «المقابلات غير المتوقعة بمنطقة التواصل»: مذيع متجول بمايك بهوية وايف، وأسئلة غير تقليدية، وضيفين أو أكثر يتفاعلون مع بعض، ومحتوى جاهز للنشر. اضغط ★ على الأفكار اللي تعجبك، وبعدها انسخ القائمة المختارة وأرسلها.</p>
+</header>
+<div class="bar"><div class="in">
+  <div class="chips" id="cats"></div>
+  <div class="row">
+    <div class="chips" id="tools"></div>
+    <input type="search" id="q" placeholder="ابحث في الأفكار…" aria-label="بحث">
+  </div>
+  <div class="row"><span class="count" id="count"></span><span style="flex:1"></span>
+    <button class="btn ghost" id="onlyFav" aria-pressed="false">المختارة فقط (<span id="favN">0</span>)</button>
+    <button class="btn" id="copy">انسخ المختارة</button></div>
+</div></div>
+<main id="list"></main>
+<div class="toast" id="toast">انسخت ✓</div>
+<script>
+const CATS=[
+["q","أسئلة غير متوقعة"],["duo","ألعاب لشخصين أو أكثر"],["nos","حنين الإعلانات و١٠ سنين"],["pic","ألغاز مصوّرة"],["num","أرقام وايف"],["fast","تحديات الوقت"],["guess","خمّن"],["prop","أدوات ملموسة"],["trend","تريندات تيك توك"],["screen","الشاشة والتقنية"]];
+const T={n:"بدون أدوات",i:"آيباد",p:"مطبوعات",s:"شاشة",c:"قهوة"};
+const IDEAS=[
+// q
+["q","n","لو عندك شاشة بكل مول","«لو عندك شاشة في كل مول بالسعودية، وش أول إعلان بتعرضه؟» ونخلي الضيف اللي جنبه يقيّم الفكرة من ١٠."],
+["q","n","إعلان لنفسك","«لو بتسوي إعلان لنفسك، وش يكون السلوقن؟» وصاحبه يكتب له سلوقن ثاني، ونقارن بينهم."],
+["q","n","أجرأ قرار","«وش أجرأ قرار إعلاني اتخذته؟ وهل ندمت عليه؟» قصة قصيرة بنهاية فيها مفاجأة."],
+["q","n","أسوأ بريف","«وش أغرب بريف وصلك في حياتك؟» بدون أسماء، والمقطع المجمّع منها يضحك."],
+["q","n","البراند لو كان شخص","«لو براندك شخص في هذي الفعالية، مين يكون؟» يأشّر على أحد من الحضور."],
+["q","n","سؤال من الضيف اللي قبلك","كل ضيف يترك سؤال للضيف اللي بعده، ويصير عندنا سلسلة أسئلة متصلة."],
+["q","n","وظيفتك بإيموجي","«اشرح وظيفتك بثلاث إيموجي» والكاميرا تعرض الإيموجي على الشاشة."],
+["q","n","اشرحها لجدّتك","«اشرح شغلك كأنك تكلم جدّتك» وغالباً يطلع جواب يضحك."],
+["q","n","وش ما يعرفونه عن الإعلانات","«وش أكثر شي الناس ما يعرفونه عن صناعة الإعلانات؟» معلومة سريعة."],
+["q","n","نصيحة لنفسك قبل ١٠ سنين","«لو ترجع ٢٠١٦، وش تقول لنفسك؟» تربط المقابلة بذكرى العشر سنين."],
+// duo
+["duo","n","عميل ضد وكالة","نفس السؤال لشخص من جهة معلنة وشخص من وكالة، ونعرض الإجابات جنب بعض."],
+["duo","n","كم تعرف زميلك؟","زميلين من نفس الشركة يجاوبون أسئلة عن بعض، ونشوف كم واحد تطابق."],
+["duo","n","كمّل جملتي","واحد يبدأ جملة إعلانية والثاني يكمّلها بدون تفكير."],
+["duo","n","بيع لي هذا","واحد يعطي الثاني شي من جيبه، مثل قلم أو مفتاح، ولازم يسوي له إعلان في ٢٠ ثانية."],
+["duo","n","ماتش بريف","شخصين يكتبون بريف وفكرة حملة لبعض في دقيقة، ونعرض النتيجة."],
+["duo","n","هذا ولا هذا","أسئلة اختيار سريعة للضيفين: شاشة كبيرة ولا شاشات كثيرة؟ رياض ولا جدة؟ ونشوف مين تطابق."],
+["duo","n","سؤال لا تقول لا","حوار بين شخصين وممنوع يقولون كلمة «لا»، واللي يغلط يخسر."],
+["duo","n","نقاش ٣٠ ثانية","موضوع خفيف، مثل «الإعلان الطويل أفضل من القصير؟»، وكل واحد له ١٥ ثانية يدافع عن رأيه."],
+["duo","n","وصّف بدون كلمة","واحد يوصّف براند مشهور بدون ما يذكر اسمه، والثاني يخمّن قبل ما يخلص الوقت."],
+["duo","n","سلسلة الثلاثة","ثلاثة ضيوف يكوّنون فكرة إعلان، كل واحد يضيف عليها كلمة وحدة."],
+// nos
+["nos","i","الإعلان اللي ما نسيته","نعرض إعلانات قديمة على الآيباد، والضيف يختار أكثر إعلان علق في ذاكرته ويقول ليش."],
+["nos","n","دندن الإعلان","الضيف يدندن موسيقى إعلان قديم، والثاني يحاول يعرفه."],
+["nos","i","أكمل الجنقل","نشغّل بداية جنقل إعلان قديم ونوقفه، والضيف يكمّله."],
+["nos","i","قبل ٢٠١٧ وبعدها","صورة إعلان مطبوع قديم، وبعدها شاشة وايف ديجيتال في نفس المكان، وننتظر ردة فعل الضيف."],
+["nos","p","كبسولة ٢٠٣٦","الضيف يكتب توقعه لشكل الإعلانات بعد ١٠ سنين ويحطه في صندوق، ونفتحه في الذكرى العشرين."],
+["nos","n","أول مرة تشوف شاشة بالمول","«تذكر أول مرة وقفت تتفرج على شاشة إعلان في مول؟»"],
+["nos","n","١٠ سنين بـ ١٠ ثواني","الضيف يلخّص آخر ١٠ سنين من حياته المهنية في ١٠ ثواني."],
+["nos","p","خط زمني","لوحة فيها ١٠ سنين، والضيف يلزّق ملصق على السنة اللي غيّرت مساره، ويحكي القصة."],
+["nos","i","إعلان الطفولة","«وش إعلان من طفولتك ما نسيته للحين؟» ونعرض لقطة منه بعد جوابه مباشرة."],
+["nos","n","رسالة للسنين الجاية","رسالة بـ ١٠ ثواني لوايف في عيدها العشرين."],
+// pic
+["pic","i","وين هذي الشاشة؟","صورة مقرّبة جداً تبعد خطوة خطوة، والضيف يخمّن المول أو المدينة."],
+["pic","i","الصورة المشوّشة","الصورة تتضح ثانية بثانية، ومين يعرف المكان أول يفوز."],
+["pic","i","اكتشف الفروق","صورتين لشاشات وايف بينهم ٥ فروق، والضيف عنده ٣٠ ثانية."],
+["pic","i","احزر من الظل","ظل الشاشة بس، والضيف يحزر اسمها: Mupi ولا Strip ولا Bridge؟"],
+["pic","i","بازل الشاشة","صورة مقطّعة ٩ قطع، والضيف يركّبها وهو يجاوب أسئلة المذيع."],
+["pic","i","كم شاشة في الصورة؟","صورة مول فيها أكثر من شاشة، والضيف يعدّها في ١٠ ثواني."],
+["pic","i","المدينة من الصورة","صورة مول من وحدة من الـ ١٨ مدينة، والضيف يخمّن المدينة."],
+["pic","i","نص الصورة","نعرض نص الصورة بس، والضيف يتوقع وش في النص الثاني."],
+["pic","i","صح ولا معدّلة؟","صورتين، وحدة حقيقية ووحدة معدّلة، والضيف يختار الحقيقية."],
+["pic","i","ليل ولا نهار","لقطة من شاشة روشن فرنت، والضيف يخمّن كانت مصوّرة الساعة كم."],
+// num
+["num","p","لوحة الملصقات","٣ أسئلة وأجوبتها مغطاة بملصق، والضيف يخمّن قبل ما يشيل الملصق."],
+["num","i","خمّن الرقم","سلايدر على الآيباد: كم زائر سنوياً؟ والجواب ١٦٣ مليون."],
+["num","n","أعلى ولا أقل","«متوسط وقت الزائر في المول أكثر من ساعتين ولا أقل؟» والجواب ٢:٤٠."],
+["num","n","صح ولا خطأ","«٨٠٪ من الناس يفضلون يتسوقون من المول بأنفسهم بدل الأونلاين» صح ولا خطأ؟"],
+["num","n","كم مول؟","«تتوقع وايف موجودين في كم مول؟» والجواب أكثر من ٦٠."],
+["num","n","الـ ١٨ مدينة","الضيف يعدّد أكبر عدد من المدن اللي فيها شاشات وايف في ٢٠ ثانية."],
+["num","n","٨٣٪","«كم نسبة الناس اللي يتفاعلون مع إعلانات المول؟» ونشوف ردة فعله لما يسمع الرقم."],
+["num","n","مزاد الأرقام","ضيفين يزايدون: «أنا أعرف ٣ أرقام عن وايف»، «وأنا ٤»، واللي يزايد لازم يثبت."],
+["num","n","كيلومترات الشاشات","«لو صفّينا كل الشاشات جنب بعض، كم كيلو تمتد؟» تخمين مع رسم بسيط في المونتاج."],
+["num","n","كم مرة تزور المول؟","«كم مرة تزور المول في الشهر؟» ونقارن جوابه مع الرقم الحقيقي: ٨٧٪ يزورونه مرتين أو أكثر."],
+// fast
+["fast","n","عندك ١٠ ثواني","نفس مدة الإعلان على الشاشة: «أقنعني ببراندك في ١٠ ثواني»."],
+["fast","n","٥ براندات في ٥ ثواني","«قل ٥ براندات سعودية في ٥ ثواني»، والتوتر هنا يضحك."],
+["fast","n","سلوقن على السريع","نعطيه منتج غريب، والضيف يطلع له سلوقن في ٧ ثواني."],
+["fast","n","سؤال وجواب سريع","٢٠ سؤال سريع في ٣٠ ثانية، والإجابات بكلمة وحدة بس."],
+["fast","n","وش أول شي يجي في بالك","نقول كلمة مثل «شاشة» أو «مول» أو «حملة»، والضيف يرد بأول كلمة تجيه."],
+["fast","p","ارسم لوقو","الضيف يرسم لوقو وايف من ذاكرته في ١٠ ثواني."],
+["fast","n","الحروف الممنوعة","الضيف يوصّف شغله بدون ما يستخدم كلمة «إعلان» أو «تسويق»."],
+["fast","n","الساعة الرملية","الضيف يتكلم عن فكرة لين تخلص الساعة الرملية، ولازم يوقف مكانه حتى لو ما خلّص كلامه."],
+["fast","n","سباق الحملات","ضيفين يتسابقون مين يذكر أكثر حملات إعلانية في ٢٠ ثانية."],
+["fast","n","٣ كلمات","«اوصف وايف في ٣ كلمات» ونسوي من كل الإجابات مقطع مجمّع."],
+// guess
+["guess","c","خمّن وظيفته مع القهوة","الضيف يستلم قهوته، والمذيع يسأله أسئلة سريعة لين يخلّص قهوته ويحاول يخمّن وظيفته. وإذا ما عرفها، الجمهور يخمّن في التعليقات."],
+["guess","n","خمّن الشركة","من ٣ تلميحات يقولها الضيف، المذيع يخمّن الشركة اللي يشتغل فيها."],
+["guess","n","مين قال الجملة؟","نقرأ جملة قالها ضيف قبل، وضيف ثاني يخمّن مين قالها."],
+["guess","n","خمّن عمر الإعلان","نعرض إعلان والضيف يخمّن سنة عرضه."],
+["guess","c","خمّن طلبه","المذيع يخمّن وش طلب الضيف من القهوة قبل ما يستلمه."],
+["guess","n","خمّن المسمّى","٣ أشخاص يقفون جنب بعض، والمذيع يوزع عليهم المسمّيات الوظيفية: مدير تسويق، ومصمم، ومحاسب."],
+["guess","n","جملة البراند","نقول أول كلمتين من سلوقن مشهور، والضيف يكمّله."],
+["guess","n","مين أكبر؟","ضيفين، ومين يتوقع منهم أطول خبرة في المجال."],
+["guess","n","خمّن المول من الوصف","المذيع يوصّف مول بدون ما يذكر اسمه، والضيف يخمّن."],
+["guess","n","التعليق يقرر","نوقف المقطع قبل الجواب ونكتب «خمّن في التعليقات»، والجواب الصحيح ينزل في مقطع ثاني."],
+// prop
+["prop","p","المايك بهوية وايف","مايك بشكل موجة أو مايك فيه شاشة صغيرة، ويصير علامة تعرف فيها السلسلة."],
+["prop","p","صندوق الأسئلة الغامضة","الضيف يسحب كرت من صندوق ولازم يجاوب على السؤال اللي طلع له."],
+["prop","p","عجلة الحظ","عجلة فيها أسئلة وتحديات وهدايا، والضيف يدوّرها."],
+["prop","p","كروت الإيموجي","كروت ألغاز إيموجي عن وايف، والضيف يحلّها بصوت عالي."],
+["prop","p","الظرف المختوم","ظرف فيه «تنبؤ» كتبناه عن الضيف، ونفتحه بعد ما يخلّص المقابلة."],
+["prop","p","لوحة التوقيعات","كل ضيف يوقّع على لوحة ويكتب كلمة لوايف في عيدهم العاشر، ونسوي لها تايم لابس."],
+["prop","p","زر الطوارئ","زر كبير لما يضغطه الضيف يتغير السؤال بسؤال أصعب."],
+["prop","p","مرآة السلفي","مرآة عليها إطار بشكل شاشة وايف، والضيف يقول «لو هذا إعلاني...»."],
+["prop","p","بطاقة صفرا وحمرا","الضيف يرفع بطاقة صفرا أو حمرا على آراء إعلانية مثيرة للجدل."],
+["prop","p","مصغّر الشاشة","مجسّم صغير لشاشة Mupi يحط فيه الضيف ورقة مكتوب عليها إعلانه."],
+// trend
+["trend","n","POV: أول يوم في وايف","مشهد تمثيلي يشارك فيه الضيوف: «POV: أول يوم لك مسؤول شاشات»."],
+["trend","n","Day in the life","يوم في الفعالية بعيون ضيف واحد، من الوصول لين نهاية الفعالية."],
+["trend","n","Things I said today","مقطع مجمّع لأغرب الجمل اللي قالها الضيوف."],
+["trend","n","Green flag / Red flag","«ريد فلاق في العميل؟» و«قرين فلاق في الوكالة؟» إجابات سريعة."],
+["trend","n","Rate my...","الضيوف يقيّمون حملات إعلانية مشهورة من ١٠."],
+["trend","n","Unpopular opinion","«وش رأيك الإعلاني اللي ما يتفق معك فيه أحد؟»"],
+["trend","n","Ick الإعلانات","«وش أكثر شي ينفّرك في الإعلانات؟» إجابات سريعة ومضحكة."],
+["trend","n","Stitch ready","سؤال مفتوح ينتهي بـ «وأنت؟» عشان المتابعين يردون عليه بـ Stitch."],
+["trend","n","ترند الصوت","نستخدم صوت ترند في وقت الفعالية بس بمحتوى إعلاني."],
+["trend","n","Then vs Now","صورة الضيف أول ما دخل المجال، وصورته الحين بجنبها."],
+// screen
+["screen","s","شوف نفسك على الشاشة","نصوّر جواب الضيف ونعرضه مباشرة على شاشة وايف قدامه، ونصوّر ردة فعله."],
+["screen","s","إعلانك الحين","الضيف يكتب سلوقن لإعلانه، ويطلع على الشاشة في ثواني."],
+["screen","s","تصويت مباشر","الحضور يصوتون على سؤال من جوالاتهم، والنتيجة تطلع على الشاشة."],
+["screen","s","لوحة النتائج","أسرع الضيوف في الألعاب تطلع أسماؤهم على شاشة الفعالية."],
+["screen","s","الشاشة تسأل","الشاشة نفسها تسأل الضيف، كأنها تتكلم، والمذيع يمسك المايك ويقرّبه منها."],
+["screen","s","جدار التعليقات","تعليقات متابعي تيك توك تطلع مباشرة على شاشة في الفعالية."],
+["screen","s","ثلاثي الأبعاد","تجربة أمام شاشة Corner Screen ثلاثية الأبعاد، ونصوّر ردة فعل الضيف وهو يشوف شي يطلع من الشاشة."],
+["screen","s","رسالة لمكة","«لو بتعرض رسالة على شاشة برج الساعة، وش تكتب؟»"],
+["screen","s","إعلان الجيم","«لو بتعرض إعلان لناس في النادي الرياضي، وش تقول لهم؟» وهذا ربط بشاشات Youth Digital Mupi."],
+["screen","s","ثانية الشهرة","وجه كل ضيف يطلع ثانية وحدة على الشاشة، ونجمعهم كلهم في مقطع واحد."]
+];
+
+const $=id=>document.getElementById(id);
+const KEY='wave-100-favs';
+let favs=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));
+let cat='all',tool='all',onlyFav=false;
+function chip(box,val,label,cur,set){const b=document.createElement('button');b.className='chip';b.textContent=label;b.setAttribute('aria-pressed',val===cur);b.onclick=()=>{set(val);};box.appendChild(b);}
+function drawChips(){const c=$('cats');c.innerHTML='';chip(c,'all','كل الفئات (١٠٠)',cat,v=>{cat=v;render();});CATS.forEach(([k,l])=>chip(c,k,l,cat,v=>{cat=v;render();}));
+ const t=$('tools');t.innerHTML='';chip(t,'all','كل الأدوات',tool,v=>{tool=v;render();});Object.entries(T).forEach(([k,l])=>chip(t,k,l,tool,v=>{tool=v;render();}));}
+function render(){drawChips();const q=$('q').value.trim();const list=$('list');list.innerHTML='';let shown=0;
+ CATS.forEach(([k,l])=>{if(cat!=='all'&&cat!==k)return;
+  const items=IDEAS.map((x,i)=>[x,i]).filter(([x,i])=>x[0]===k&&(tool==='all'||x[1]===tool)&&(!onlyFav||favs.has(i))&&(!q||(x[2]+x[3]).includes(q)));
+  if(!items.length)return;shown+=items.length;
+  const sec=document.createElement('section');sec.className='sec';sec.innerHTML='<h2>'+l+' <span>'+items.length+' أفكار</span></h2>';
+  const g=document.createElement('div');g.className='grid';
+  items.forEach(([x,i])=>{const d=document.createElement('article');d.className='idea'+(favs.has(i)?' fav':'');
+   d.innerHTML='<div class="top"><span class="n">'+(i+1)+'</span><h3></h3><button class="star" aria-label="اختيار الفكرة">★</button></div><p></p><div class="meta"><span class="pill">'+T[x[1]]+'</span></div>';
+   d.querySelector('h3').textContent=x[2];d.querySelector('p').textContent=x[3];
+   d.querySelector('.star').setAttribute('aria-pressed',favs.has(i));
+   d.querySelector('.star').onclick=()=>{favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem(KEY,JSON.stringify([...favs]));render();};
+   g.appendChild(d);});
+  sec.appendChild(g);list.appendChild(sec);});
+ if(!shown)list.innerHTML='<div class="empty">ما فيه أفكار بهالفلتر.</div>';
+ $('count').textContent='المعروض: '+shown+' فكرة';$('favN').textContent=favs.size;$('onlyFav').setAttribute('aria-pressed',onlyFav);}
+$('q').oninput=render;
+$('onlyFav').onclick=()=>{onlyFav=!onlyFav;render();};
+$('copy').onclick=async()=>{const arr=[...favs].sort((a,b)=>a-b);const src=arr.length?arr:IDEAS.map((_,i)=>i);
+ const txt=src.map(i=>(i+1)+'. '+IDEAS[i][2]+': '+IDEAS[i][3]).join('\n');
+ try{await navigator.clipboard.writeText(txt);}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+ $('toast').textContent=arr.length?'انسخت '+arr.length+' فكرة ✓':'ما اخترت شي، فانسخت الـ ١٠٠ كلها ✓';$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1600);};
+render();
+</script>
+</body>
+</html>
