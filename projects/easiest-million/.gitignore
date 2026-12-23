@@ -1,0 +1,7 @@
+.hyperframes/
+renders/
+assets/*.mp4
+assets/*.wav
+assets/*.proxy.*
+# licensed font, not redistributed in this public repo
+assets/fonts/29LT-Bukra-Bold.otf
