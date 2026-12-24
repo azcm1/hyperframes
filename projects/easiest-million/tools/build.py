@@ -253,6 +253,7 @@ ENDC = f"""<template>
     #en-y img {{ height: 44px; }}
     #en-l {{ position: absolute; left: 80px; top: 1191px; width: 264px; height: 128px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; }}
     #en-l img {{ display: block; height: 92px; }}
+    #en-ad {{ position: absolute; left: 36px; top: 318px; background: rgba(255, 255, 255, .22); color: #fff; border-radius: 14px; font-size: 28px; line-height: 1.5; padding: 1px 18px 5px; }}
     #en-d {{ position: absolute; left: 60px; right: 60px; top: 1338px; color: #fff; font-size: 22px; line-height: 1.68; text-wrap: balance; }}
     .ec {{ position: absolute; }}
   </style>
@@ -262,6 +263,7 @@ ENDC = f"""<template>
     <img class="ec" src="assets/coin.png" alt="" style="width: 170px; left: 965px; top: 190px" data-layout-ignore />
     <img class="ec" src="assets/coin.png" alt="" style="width: 230px; left: -70px; top: 1650px" data-layout-ignore />
     <img class="ec" src="assets/coin.png" alt="" style="width: 200px; left: 930px; top: 1620px" data-layout-ignore />
+    <div id="en-ad">إعلان</div>
     <div id="en-t"><img id="en-a" src="assets/kv-ashal.png" alt="أسهل" /><img id="en-m" src="assets/kv-million.png" alt="مليون" /></div>
     <div id="en-p" class="pl">الجائزة الكبرى<img src="assets/kv-number.png" alt="1,000,000 ريال" /><span id="en-c">مع أكثر من 80,000 جائزة</span></div>
     <div id="en-w" class="pl"><b dir="ltr">1,000</b><span>فائز كل يوم</span></div>
@@ -274,6 +276,7 @@ ENDC = f"""<template>
   <script>
     const tl = gsap.timeline({{ paused: true }});
     tl.fromTo("#en-bg", {{ clipPath: "circle(0% at 50% 62%)" }}, {{ clipPath: "circle(120% at 50% 62%)", duration: 0.5, ease: "power2.inOut" }}, 0);
+    tl.fromTo("#en-ad", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, 0.35);
     tl.fromTo("#en-a", {{ opacity: 0, x: 260 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }}, 0.12);
     tl.fromTo("#en-m", {{ opacity: 0, scale: 2.2, rotation: -10 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "power4.in" }}, 0.3);
     tl.fromTo("#en-t", {{ y: 0 }}, {{ keyframes: [{{ y: 14, duration: 0.05 }}, {{ y: -8, duration: 0.06 }}, {{ y: 0, duration: 0.08 }}] }}, 0.6);
