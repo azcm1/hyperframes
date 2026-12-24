@@ -15,7 +15,7 @@ for c in CUTS:
     SEG[c["id"]] = (t, d, c["in"])
     t += d
 FILM = round(t, 4)
-END = 6.0
+END = 5.5
 TOTAL = round(FILM + END, 4)
 
 
@@ -67,18 +67,50 @@ def burst(id, s, n, cy=1080, spread=1.0):
     js.append(f"""coins("{id}", {n}, {s:.3f}, {cy}, {spread});""")
 
 
-# ---- the question, then the odd answer first
-top("hook-q", 0, T("friend1", 11.5), "لو جاك مليون ريال وش بتسوي؟", intro=False)
-clip("hook-n", 0, E("hook"), '<div id="hook-wrap"><img id="hook-num" src="assets/kv-number.png" alt="1,000,000" /><div class="tag" id="hook-tag">ما هو بذاك الشي!</div></div>', "low")
-js.append('tl.fromTo("#hook-num", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power4.out" }, 0);')
-js.append(f'tl.to("#hook-num", {{ scale: 0.42, y: 70, rotation: -7, duration: 0.45, ease: "back.in(1.6)" }}, {T("hook", 12.1)});')
-slam("#hook-tag", T("hook", 12.35), 1.7, -3)
-snd("whoosh", T("hook", 12.1), 0.28), snd("pop", T("hook", 12.62), 0.35)
-leave("#hook-wrap", E("hook"))
-js.append(f'tl.fromTo("#hook-q-b", {{ scale: 1 }}, {{ scale: 1.07, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {T("q", 8.0)});')
+# ---- the question, then straight into the best answer
+top("ask-q", 0, T("charger", 20.0), "لو جاك مليون ريال وش بتسوي؟", intro=False)
+clip("ask-n", 0, T("charger", 19.3), '<img class="numimg" id="ask-num" src="assets/kv-number.png" alt="1,000,000" />', "low")
+js.append(f'tl.fromTo("#ask-num", {{ scale: 1.1 }}, {{ scale: 1, duration: 0.5, ease: "power4.out" }}, 0);'), leave("#ask-num", T("charger", 19.3))
+snd("cash", T("ask", 11.4), 0.5)
 
-# 1 friend: depends on his morals today
-top("a1", T("friend1", 11.5), E("friend3"), "يعطيها صاحبه!", 1)
+# 1 the original charger
+s = T("charger", 20.0)
+top("a2", s, E("charger"), "شاحن أصلي!", 1)
+clip("chg", s, E("charger"), '''<div class="plate" id="chg-p"><svg viewBox="0 0 420 300" width="420" height="300">
+        <rect x="120" y="40" width="180" height="180" rx="40" fill="#fff" stroke="#3d4a6b" stroke-width="10" /><rect x="160" y="8" width="22" height="42" rx="6" fill="#3d4a6b" /><rect x="238" y="8" width="22" height="42" rx="6" fill="#3d4a6b" />
+        <path d="M222 78 L176 142 H206 L196 188 L246 120 H214 Z" fill="#ed6d52" /><path id="cable" d="M210 220 V252 Q210 284 250 284 H400" fill="none" stroke="#3d4a6b" stroke-width="12" stroke-linecap="round" /></svg>
+        <div class="stamp" id="chg-s">أصلي 100%</div></div>''', "low")
+js.append(f'tl.fromTo("#chg-p", {{ opacity: 0, scale: 0.3, rotation: -14 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }}, {s:.3f});')
+js.append(f'tl.fromTo("#cable", {{ strokeDasharray: 230, strokeDashoffset: 230 }}, {{ strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }}, {s + .25:.3f});')
+slam("#chg-s", s + .75, 2.2, -9), leave("#chg-p", E("charger"))
+snd("impact-bass-1", s + .72, 0.4)
+
+# 2 projects
+top("a3", T("projects"), E("projects"), "يفتح مشاريع", 2)
+for i, (w, at) in enumerate([("سلسلة مطاعم", 15.6), ("تطبيقات", 16.95)]):
+    clip(f"pr{i}", T("projects", at), E("projects"), f'<div class="tag" id="pr{i}-t">{w}</div>', "low")
+    html[-1] = html[-1].replace('class="clip low"', f'class="clip low" style="top: {1020 + i * 150}px"')
+    js.append(f'tl.fromTo("#pr{i}-t", {{ opacity: 0, x: {-160 if i else 160} }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }}, {T("projects", at)});')
+    leave(f"#pr{i}-t", E("projects")), snd("pop", T("projects", at), 0.25)
+
+# 3 real estate funds, then a VIP trip
+top("a5", T("estate"), E("estate"), "صناديق عقارية", 3)
+s = T("estate", 16.1)
+clip("bld", s, E("estate"), '<div class="plate icon" id="bld-p"><svg viewBox="0 0 420 260" width="420" height="260">' + "".join(
+    f'<g class="bl"><rect x="{x}" y="{260 - h}" width="82" height="{h}" rx="8" fill="{c}" />' + "".join(f'<rect x="{x + 16 + 28 * a}" y="{278 - h + 34 * b}" width="20" height="18" rx="3" fill="#fff" opacity=".85" />' for a in range(2) for b in range((h - 20) // 34)) + "</g>"
+    for x, h, c in [(12, 90, "#f4a08c"), (114, 140, "#f0866f"), (216, 190, CORAL), (318, 240, GOLD)]) + "</svg></div>", "low")
+js.append(f'tl.fromTo("#bld-p", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }}, {s:.3f});')
+js.append(f'tl.fromTo("#bld-p .bl", {{ scaleY: 0, transformOrigin: "50% 100%" }}, {{ scaleY: 1, duration: 0.4, stagger: 0.12, ease: "back.out(1.6)" }}, {s + .1:.3f});'), leave("#bld-p", E("estate"))
+
+top("a3b", T("travel"), E("vip"), "ويسافر VIP", None)
+s = T("vip")
+clip("vip", s, E("vip"), '<div class="plate icon" id="vip-p"><svg viewBox="0 0 24 24" width="230" height="230"><g id="plane"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#ed6d52" /></g></svg><div class="stamp" id="vip-s">VIP</div></div>', "low")
+js.append(f'tl.fromTo("#vip-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }}, {s:.3f});')
+js.append(f'tl.fromTo("#plane", {{ rotation: 45, x: -14, y: 14, svgOrigin: "12 12" }}, {{ rotation: 45, x: 0, y: 0, svgOrigin: "12 12", duration: 0.7, ease: "power4.out" }}, {s:.3f});')
+slam("#vip-s", T("vip", 25.5), 2.2, -8), leave("#vip-p", E("vip")), snd("whoosh-short", s, 0.3), snd("pop", T("vip", 25.45), 0.3)
+
+# 4 friend: depends on his morals today
+top("a1", T("friend1", 11.5), E("friend3"), "يعطيها صاحبه!", 4)
 s = T("friend3", 17.75)
 clip("gauge", s, E("friend3"), '''<div class="plate" id="gauge-p"><div class="ptitle">أخلاقه اليوم</div>
         <svg viewBox="0 0 520 285" width="520" height="285"><g fill="none" stroke-width="54">
@@ -93,40 +125,11 @@ for dt, a, d in nd + [(T("friend3", 20.0) - s, 58, .3), (T("friend3", 20.0) - s 
     prev = a
 leave("#gauge-p", E("friend3")), snd("whoosh-short", s, 0.25)
 
-# 2 the original charger
-s = T("charger", 20.0)
-top("wait", T("charger"), s, "السؤال صعب مرة…")
-top("a2", s, E("charger"), "شاحن أصلي!", 2)
-clip("chg", s, E("charger"), '''<div class="plate" id="chg-p"><svg viewBox="0 0 420 300" width="420" height="300">
-        <rect x="120" y="40" width="180" height="180" rx="40" fill="#fff" stroke="#3d4a6b" stroke-width="10" /><rect x="160" y="8" width="22" height="42" rx="6" fill="#3d4a6b" /><rect x="238" y="8" width="22" height="42" rx="6" fill="#3d4a6b" />
-        <path d="M222 78 L176 142 H206 L196 188 L246 120 H214 Z" fill="#ed6d52" /><path id="cable" d="M210 220 V252 Q210 284 250 284 H400" fill="none" stroke="#3d4a6b" stroke-width="12" stroke-linecap="round" /></svg>
-        <div class="stamp" id="chg-s">أصلي 100%</div></div>''', "low")
-js.append(f'tl.fromTo("#chg-p", {{ opacity: 0, scale: 0.3, rotation: -14 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }}, {s:.3f});')
-js.append(f'tl.fromTo("#cable", {{ strokeDasharray: 230, strokeDashoffset: 230 }}, {{ strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }}, {s + .25:.3f});')
-slam("#chg-s", s + .75, 2.2, -9), leave("#chg-p", E("charger"))
-snd("impact-bass-1", s + .72, 0.4)
-
-# 3 projects
-top("a3", T("projects"), E("projects"), "يفتح مشاريع", 3)
-for i, (w, at) in enumerate([("سلسلة مطاعم", 15.6), ("تطبيقات", 16.95)]):
-    clip(f"pr{i}", T("projects", at), E("projects"), f'<div class="tag" id="pr{i}-t">{w}</div>', "low")
-    html[-1] = html[-1].replace('class="clip low"', f'class="clip low" style="top: {1020 + i * 150}px"')
-    js.append(f'tl.fromTo("#pr{i}-t", {{ opacity: 0, x: {-160 if i else 160} }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }}, {T("projects", at)});')
-    leave(f"#pr{i}-t", E("projects")), snd("pop", T("projects", at), 0.25)
-
-# 4 house, 5 real estate
-top("a4", T("house"), E("house"), "يشتري بيت", 4)
+# 5 house
+top("a4", T("house"), E("house"), "يشتري بيت", 5)
 s = T("house", 7.45)
 clip("home", s, E("house"), '<div class="plate icon" id="home-p"><svg viewBox="0 0 200 180" width="260" height="234"><path d="M100 12 L190 92 H164 V168 H36 V92 H10 Z" fill="#ed6d52" /><rect x="82" y="108" width="36" height="60" rx="5" fill="#f9de91" /></svg></div>', "low")
 js.append(f'tl.fromTo("#home-p", {{ opacity: 0, y: -240, scaleY: 1.2 }}, {{ opacity: 1, y: 0, scaleY: 1, duration: 0.4, ease: "bounce.out" }}, {s:.3f});'), leave("#home-p", E("house"))
-top("a5", T("estate"), E("estate"), "يستثمر في العقار", 5)
-s = T("estate", 16.1)
-clip("bld", s, E("estate"), '<div class="plate icon" id="bld-p"><svg viewBox="0 0 420 260" width="420" height="260">' + "".join(
-    f'<g class="bl"><rect x="{x}" y="{260 - h}" width="82" height="{h}" rx="8" fill="{c}" />' + "".join(f'<rect x="{x + 16 + 28 * a}" y="{278 - h + 34 * b}" width="20" height="18" rx="3" fill="#fff" opacity=".85" />' for a in range(2) for b in range((h - 20) // 34)) + "</g>"
-    for x, h, c in [(12, 90, "#f4a08c"), (114, 140, "#f0866f"), (216, 190, CORAL), (318, 240, GOLD)]) + "</svg></div>", "low")
-js.append(f'tl.fromTo("#bld-p", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }}, {s:.3f});')
-js.append(f'tl.fromTo("#bld-p .bl", {{ scaleY: 0, transformOrigin: "50% 100%" }}, {{ scaleY: 1, duration: 0.4, stagger: 0.12, ease: "back.out(1.6)" }}, {s + .1:.3f});'), leave("#bld-p", E("estate"))
-
 # the viewer's turn
 top("you", T("bring"), E("bring"), "وأنت؟ وش بتسوي فيها؟")
 clip("vote", T("bring") + .25, E("bring"), '<div class="plate" id="vote-p"><div class="ptitle">أحسن جواب رقم كم؟</div><div class="votes">' + "".join(f'<span class="num v">{i}</span>' for i in range(1, 6)) + '</div><div class="psub">اكتبه بالتعليقات</div></div>', "low")
@@ -134,13 +137,17 @@ js.append(f'tl.fromTo("#vote-p", {{ opacity: 0, y: 120, scale: 0.85 }}, {{ opaci
 js.append(f'tl.fromTo("#vote-p .v", {{ scale: 0 }}, {{ scale: 1, duration: 0.35, stagger: 0.09, ease: "back.out(2.4)" }}, {T("bring") + .5:.3f});'), leave("#vote-p", E("bring"))
 snd("pop", T("bring") + .5, 0.25)
 
-# do you want the million?
-top("want", T("want1"), T("pitch"), "تبي المليون؟")
-clip("want-n", T("want1"), E("want1"), '<img class="numimg" id="want-num" src="assets/kv-number.png" alt="1,000,000" />', "low")
-js.append(f'tl.fromTo("#want-num", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {T("want1") + .1:.3f});'), leave("#want-num", E("want1"))
-snd("sparkle", T("want1") + .15, 0.3)
-s = T("want2", 16.1)
-clip("who", s - .2, E("want2"), '<div class="tag" id="who-t">من ما يبي مليون!</div>', "low"), slam("#who-t", s, 1.6, -3), leave("#who-t", E("want2")), snd("pop", s, 0.3)
+# do you want the million? everybody says yes
+top("want", T("w1"), T("pitch"), "تبي مليون؟")
+clip("want-n", T("w1"), T("w1", 26.8), '<img class="numimg" id="want-num" src="assets/kv-number.png" alt="1,000,000" />', "low")
+js.append(f'tl.fromTo("#want-num", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }}, {T("w1") + .05:.3f});'), leave("#want-num", T("w1", 26.8), .1)
+snd("cash", T("w1") + .1, 0.5)
+for i, (seg, at, text) in enumerate([("w1", 26.92, "أبي مليون!"), ("w2", 48.4, "إي والله!"), ("w3", 38.55, "بيجي الخير!"), ("w4", 31.75, "محد يقول لا!"), ("w5", 14.9, "أكيد!")]):
+    e = T("w5", 16.05) if seg == "w5" else E(seg)
+    clip(f"y{i}", T(seg, at) - .2 if T(seg, at) - .2 > T(seg) else T(seg), e, f'<div class="stamp solo" id="y{i}-t">{text}</div>', "low")
+    slam(f"#y{i}-t", max(T(seg, at), T(seg) + .2), 1.9, -5 if i % 2 else 5), leave(f"#y{i}-t", e, .1), snd("pop", max(T(seg, at), T(seg) + .2), 0.35)
+s = T("w5", 16.25)
+clip("who", s - .2, E("w5"), '<div class="tag" id="who-t">من ما يبي مليون؟</div>', "low"), slam("#who-t", s, 1.6, -3), leave("#who-t", E("w5"), .1), snd("pop", s, 0.3)
 
 # the offer: save 1,000 and enter the draw
 top("how", T("pitch"), T("pitch", 18.5), "وش المطلوب؟")
@@ -163,7 +170,7 @@ leave("#shk-t", T("2000"), .1)
 s = T("2000", 63.75)
 top("now", T("2000"), E("2000"), "يا شيخ الحين الحين!")
 clip("two", s - .2, E("2000"), '<div class="plate gold" id="two-p"><div class="amt big"><b dir="ltr">2,000</b><img src="assets/riyal-coral.png" alt="ريال" /></div><div class="ylw">مو ألف… ألفين!</div></div>', "low")
-slam("#two-p", s, 2.1, -3), leave("#two-p", E("2000")), burst("cb", s, 14), snd("impact-bass-1", s, 0.45), snd("sparkle", s + .1, 0.35)
+slam("#two-p", s, 2.1, -3), leave("#two-p", E("2000")), burst("cb", s, 14), snd("impact-bass-1", s, 0.45), snd("cash", s + .05, 0.55)
 s = T("real", 75.25)
 top("why", T("real"), E("real"), "السحب على مليون ريال")
 clip("jk", s - .2, E("real"), '<div class="stamp solo" id="jk-t">ما فيها مزح!</div>', "low"), slam("#jk-t", s, 2.2, -6), leave("#jk-t", E("real")), snd("impact-bass-1", s, 0.35)
@@ -177,15 +184,17 @@ js.append(f'tl.fromTo("#app-f", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 1.5, ea
 # host closes
 top("cq", T("cta"), T("cta", 10.95), "مين ما يبي مليون ريال؟")
 clip("cn", T("cta", 7.5), T("cta", 10.9), '<img class="numimg" id="cn-n" src="assets/kv-number.png" alt="1,000,000" />', "low")
-js.append(f'tl.fromTo("#cn-n", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {T("cta", 7.5)});'), leave("#cn-n", T("cta", 10.9)), snd("sparkle", T("cta", 7.55), 0.3)
+js.append(f'tl.fromTo("#cn-n", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {T("cta", 7.5)});'), leave("#cn-n", T("cta", 10.9)), snd("cash", T("cta", 7.55), 0.45)
 s = T("cta", 10.95)
 clip("co", s, T("cta", 14.0), f'<div class="plate" id="co-p">{amount.format(c="coral")}<div class="ylw">وادخل السحب</div></div>', "low")
 js.append(f'tl.fromTo("#co-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), leave("#co-p", T("cta", 14.0)), snd("pop", s, 0.35)
-clip("lg2", T("cta", 12.7), E("cta"), logo.format(i="lg2"), "topz")
+clip("lg2", T("cta", 12.7), E("bye"), logo.format(i="lg2"), "topz")
 js.append(f'tl.fromTo("#lg2-l", {{ opacity: 0, y: -80 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }}, {T("cta", 12.7)});')
-s = T("cta", 14.1)
-clip("cm", s, E("cta"), '<div id="cm-w"><div class="tag">وفالك</div><img id="cm-m" src="assets/kv-million.png" alt="المليون" /></div>', "low")
-js.append(f'tl.fromTo("#cm-w", {{ opacity: 0, scale: 0.35, rotation: -8 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.9)" }}, {s:.3f});'), burst("cc", s + .1, 16, spread=2), snd("sparkle", s, 0.4)
+s = T("bye", 29.35)
+clip("cm", s, T("bye", 30.6), '<div id="cm-w"><div class="tag">وفالكم</div><img id="cm-m" src="assets/kv-million.png" alt="المليون" /></div>', "low")
+js.append(f'tl.fromTo("#cm-w", {{ opacity: 0, scale: 0.35, rotation: -8 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), leave("#cm-w", T("bye", 30.6), .12), burst("cc", s + .1, 16, spread=2), snd("cash", s + .05, 0.5)
+clip("by", T("bye", 30.6), E("bye"), '<div class="tag" id="by-t">يعطيكم العافية</div>', "low")
+js.append(f'tl.fromTo("#by-t", {{ opacity: 0, y: 90 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }}, {T("bye", 30.6)});')
 
 FX = f"""<template>
   <style>
@@ -215,10 +224,7 @@ FX = f"""<template>
     .bas {{ background: {CORAL}; color: #fff; font-size: 170px; padding: 0 70px 16px; }}
     .logo {{ background: #fff; border-radius: 40px; padding: 18px 40px; box-shadow: 0 14px 34px rgba(110, 35, 18, .3); }}
     .logo img {{ height: 112px; display: block; }}
-    .numimg, #hook-num {{ width: 880px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 16px 20px rgba(110, 35, 18, .4)); }}
-    #hook-wrap {{ position: relative; width: 880px; height: 340px; display: flex; justify-content: center; }}
-    #hook-tag {{ position: absolute; bottom: -20px; }}
-    #hook-num {{ position: absolute; top: 0; left: 0; }}
+    .numimg {{ width: 880px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 16px 20px rgba(110, 35, 18, .4)); }}
     #cm-w {{ text-align: center; }} #cm-m {{ display: block; width: 760px; margin-top: 4px; filter: drop-shadow(0 16px 20px rgba(110, 35, 18, .4)); }}
     .app img {{ height: 150px; }}
     .track {{ width: 560px; height: 34px; border-radius: 17px; background: #f4c3b7; margin-top: 26px; overflow: hidden; }}
@@ -292,17 +298,18 @@ ENDC = f"""<template>
 </template>
 """
 (ROOT / "compositions/end.html").write_text(ENDC)
-snd("whoosh", FILM - .1, 0.35), snd("impact-bass-1", FILM + .57, 0.5), snd("sparkle", FILM + .9, 0.35)
+snd("whoosh", FILM - .1, 0.35), snd("impact-bass-1", FILM + .57, 0.5), snd("cash", FILM + .75, 0.5)
 
 # ---- framing: push in on whoever has the line. Origin y sits on the head top so faces stay clear of the title bar.
-CAM = [("hook", None, 1.0, 750, 540), ("hook", 12.1, 1.22, 780, 560), ("q", None, 1.0, 540, 400), ("friend1", None, 1.18, 420, 340), ("friend2", None, 1.12, 640, 360),
-       ("friend3", None, 1.0, 420, 340), ("friend3", 17.75, 1.16, 420, 340), ("charger", None, 1.0, 720, 440), ("charger", 20.0, 1.28, 760, 440),
-       ("projects", None, 1.18, 860, 540), ("house", None, 1.2, 800, 360), ("estate", None, 1.18, 800, 450), ("bring", None, 1.0, 860, 390),
-       ("want1", None, 1.12, 700, 430), ("want2", None, 1.0, 700, 370), ("want2", 16.1, 1.2, 760, 370), ("pitch", None, 1.08, 420, 520),
-       ("shock", None, 1.16, 860, 540), ("shock", 36.7, 1.32, 880, 540), ("only", None, 1.35, 780, 450), ("2000", None, 1.12, 760, 430), ("2000", 63.75, 1.3, 760, 430),
-       ("real", None, 1.0, 700, 430), ("real", 75.25, 1.2, 600, 440), ("load", None, 1.1, 800, 370), ("cta", None, 1.06, 480, 520), ("cta", 10.95, 1.18, 480, 520)]
+CAM = [("ask", None, 1.0, 720, 440), ("charger", None, 1.12, 760, 440), ("charger", 20.0, 1.3, 760, 440),
+       ("projects", None, 1.18, 860, 540), ("estate", None, 1.18, 800, 450), ("travel", None, 1.0, 800, 450), ("vip", None, 1.22, 800, 450),
+       ("friend1", None, 1.18, 420, 340), ("friend3", None, 1.0, 420, 340), ("friend3", 17.75, 1.16, 420, 340), ("house", None, 1.2, 800, 360),
+       ("bring", None, 1.0, 860, 390),
+       ("w1", None, 1.12, 700, 430), ("w2q", None, 1.0, 700, 430), ("w2", None, 1.24, 760, 430), ("w3q", None, 1.0, 420, 340), ("w3", None, 1.22, 420, 340), ("w4", None, 1.24, 860, 540), ("w5", None, 1.0, 700, 370), ("w5", 16.1, 1.2, 760, 370),
+       ("pitch", None, 1.08, 420, 520), ("shock", None, 1.16, 860, 540), ("shock", 36.7, 1.32, 880, 540), ("only", None, 1.35, 780, 450), ("2000", None, 1.12, 760, 430), ("2000", 63.75, 1.3, 760, 430),
+       ("real", None, 1.0, 700, 430), ("real", 75.25, 1.2, 600, 440), ("load", None, 1.1, 800, 370), ("cta", None, 1.06, 480, 520), ("cta", 10.95, 1.18, 480, 520), ("bye", None, 1.0, 540, 520)]
 cam = "\n".join(f'      tl.set("#cam", {{ transformOrigin: "{x}px {y}px", scale: {z} }}, {T(g, s)});' for g, s, z, x, y in CAM)
-DUR = {"impact-bass-1": 2.1, "pop": .7, "sparkle": 1.8, "whoosh": .57, "whoosh-short": .57}
+DUR = {"impact-bass-1": 2.1, "pop": .7, "cash": 1.1, "whoosh": .57, "whoosh-short": .57}
 lanes, aud = [], []
 for i, (n, at, v) in enumerate(sorted(sfx, key=lambda x: x[1])):
     at = max(0, at); d = min(DUR[n], TOTAL - at)

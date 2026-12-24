@@ -5,3 +5,5 @@ assets/*.wav
 assets/*.proxy.*
 # licensed font, not redistributed in this public repo
 assets/fonts/29LT-Bukra-Bold.otf
+# third-party cash register sound supplied by the client side
+assets/sfx/cash.mp3
