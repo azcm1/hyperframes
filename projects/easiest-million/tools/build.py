@@ -4,6 +4,7 @@ Beats are written as (segment, second in the source clip), so a graphic stays on
 its word when a cut changes. Run tools/cut.py first, then this.
 """
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,7 +16,7 @@ for c in CUTS:
     SEG[c["id"]] = (t, d, c["in"])
     t += d
 FILM = round(t, 4)
-END = 5.5
+END = 7.5
 TOTAL = round(FILM + END, 4)
 
 
@@ -171,8 +172,8 @@ top("cq", T("cta"), T("cta", 10.95), "مين ما يبي مليون ريال؟")
 clip("cn", T("cta", 7.5), T("cta", 10.9), '<img class="numimg" id="cn-n" src="assets/kv-number.png" alt="1,000,000" />', "low")
 js.append(f'tl.fromTo("#cn-n", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {T("cta", 7.5)});'), leave("#cn-n", T("cta", 10.9)), snd("cash", T("cta", 7.55), 0.45)
 s = T("cta", 10.95)
-clip("co", s, T("cta", 14.0), f'<div class="plate" id="co-p">{amount.format(c="coral")}<div class="ylw">وادخل السحب</div></div>', "low")
-js.append(f'tl.fromTo("#co-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), leave("#co-p", T("cta", 14.0)), snd("pop", s, 0.35)
+clip("co", s, T("cta", 14.0), f'<div class="plate" id="co-p"><div class="amt eq"><span>ادّخر</span><b dir="ltr">1,000</b><span>ريال</span><span id="co-c">= فرصة</span></div><div class="ylw" id="co-y">كل ما زاد رصيدك زادت فرصك</div></div>', "low")
+js.append(f'tl.fromTo("#co-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), js.append(f'tl.fromTo("#co-c", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }}, {s + .4:.3f});'), js.append(f'tl.fromTo("#co-y", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }}, {s + .75:.3f});'), leave("#co-p", T("cta", 14.0)), snd("pop", s, 0.35)
 clip("lg2", T("cta", 12.7), E("bye"), logo.format(i="lg2"), "topz")
 js.append(f'tl.fromTo("#lg2-l", {{ opacity: 0, y: -80 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }}, {T("cta", 12.7)});')
 s = T("bye", 29.35)
@@ -202,6 +203,7 @@ FX = f"""<template>
     .stamp.solo {{ position: static; font-size: 92px; padding: 6px 50px 14px; border-width: 10px; border-radius: 34px; box-shadow: 0 18px 44px rgba(110, 35, 18, .35); }}
     .amt {{ display: flex; align-items: center; justify-content: center; gap: 20px; font-size: 92px; line-height: 1.3; color: {CORAL}; white-space: nowrap; }}
     .amt b {{ font-size: 124px; }} .amt img {{ height: 92px; }} .amt.big b {{ font-size: 176px; }} .amt.big img {{ height: 130px; }}
+    .amt.eq {{ font-size: 68px; gap: 14px; }} .amt.eq b {{ font-size: 94px; }}
     .ylw {{ background: {PILL}; color: {CORAL_D}; border-radius: 40px; font-size: 56px; line-height: 1.5; padding: 4px 44px 10px; margin-top: 14px; white-space: nowrap; }}
     .huge {{ background: {PLATE}; color: {CORAL_D}; font-size: 88px; line-height: 1.4; padding: 0 50px; border-radius: 44px; white-space: nowrap; box-shadow: 0 14px 34px rgba(110, 35, 18, .32); }}
     .bas {{ background: {CORAL}; color: #fff; font-size: 170px; padding: 0 70px 16px; }}
@@ -235,34 +237,44 @@ FX = f"""<template>
 (ROOT / "compositions/fx.html").write_text(FX)
 
 LEGAL = json.loads((ROOT / "tools/legal.json").read_text())
+PHONE = os.environ.get("PRIZE_PHONE", "iPhone Duo")
 ENDC = f"""<template>
   <style>
     {FONT}
-    #root {{ position: absolute; inset: 0; overflow: hidden; direction: rtl; font-family: "Bukra", sans-serif; font-weight: 700; }}
+    #root {{ position: absolute; inset: 0; overflow: hidden; direction: rtl; font-family: "Bukra", sans-serif; font-weight: 700; color: {NAVY}; text-align: center; }}
     #en-bg {{ position: absolute; inset: 0; background: radial-gradient(circle at 50% 28%, #f4826a 0%, {CORAL} 55%, #e35f44 100%); }}
-    #en-t {{ position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; align-items: center; gap: 14px; }}
-    #en-a {{ width: 330px; }} #en-m {{ width: 500px; }}
-    #en-p span {{ display: block; margin-top: 10px; font-size: 50px; color: {CORAL_D}; }}
-    #en-p {{ position: absolute; left: 90px; right: 90px; top: 510px; background: {PLATE}; border-radius: 50px; padding: 18px 0 24px; text-align: center; color: {NAVY}; font-size: 54px; line-height: 1.5; }}
-    #en-p img {{ display: block; width: 760px; margin: 6px auto 0; }}
-    #en-y {{ position: absolute; left: 90px; right: 90px; top: 930px; height: 140px; border-radius: 70px; background: {PILL}; color: {CORAL_D}; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 62px; white-space: nowrap; }}
-    #en-y img {{ height: 60px; }}
-    #en-l {{ position: absolute; left: 50%; top: 1115px; width: 380px; margin-left: -190px; background: #fff; border-radius: 40px; padding: 24px 42px; }}
-    #en-l img {{ display: block; width: 100%; }}
-    #en-g {{ position: absolute; left: 80px; right: 80px; top: 1318px; text-align: center; color: #fff; font-size: 32px; line-height: 1.65; }}
+    #en-t {{ position: absolute; left: 0; right: 0; top: 178px; display: flex; justify-content: center; align-items: center; gap: 12px; }}
+    #en-a {{ width: 290px; }} #en-m {{ width: 440px; }}
+    .pl {{ position: absolute; background: {PLATE}; border-radius: 44px; }}
+    #en-p {{ left: 80px; right: 80px; top: 385px; height: 352px; padding-top: 12px; font-size: 50px; line-height: 1.45; }}
+    #en-p img {{ display: block; width: 720px; margin: 2px auto 0; }}
+    #en-c {{ display: inline-block; margin-top: 14px; background: {CORAL}; color: #fff; border-radius: 34px; font-size: 48px; line-height: 1.5; padding: 0 40px 6px; white-space: nowrap; }}
+    #en-w {{ left: 80px; right: 80px; top: 757px; height: 168px; display: flex; align-items: center; justify-content: center; gap: 26px; white-space: nowrap; }}
+    #en-w b {{ font-size: 128px; line-height: 1; color: {CORAL}; }} #en-w span {{ font-size: 64px; line-height: 1.4; }}
+    .pz {{ top: 945px; width: 450px; height: 226px; font-size: 46px; line-height: 1.4; white-space: nowrap; }}
+    .pz svg {{ display: block; margin: 16px auto 4px; height: 122px; }}
+    #en-i {{ right: 80px; }} #en-g {{ left: 80px; }}
+    #en-y {{ position: absolute; right: 80px; top: 1191px; width: 636px; height: 128px; border-radius: 64px; background: {PILL}; color: {CORAL_D}; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 45px; white-space: nowrap; }}
+    #en-y img {{ height: 44px; }}
+    #en-l {{ position: absolute; left: 80px; top: 1191px; width: 264px; height: 128px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; }}
+    #en-l img {{ display: block; height: 92px; }}
+    #en-d {{ position: absolute; left: 60px; right: 60px; top: 1338px; color: #fff; font-size: 21px; line-height: 1.62; text-wrap: balance; }}
     .ec {{ position: absolute; }}
   </style>
   <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
     <div id="en-bg"></div>
-    <img class="ec" src="assets/coin.png" alt="" style="width: 210px; left: -60px; top: 120px" data-layout-ignore />
-    <img class="ec" src="assets/coin.png" alt="" style="width: 170px; left: 960px; top: 500px" data-layout-ignore />
-    <img class="ec" src="assets/coin.png" alt="" style="width: 250px; left: -90px; top: 1180px" data-layout-ignore />
-    <img class="ec" src="assets/coin.png" alt="" style="width: 200px; left: 940px; top: 1160px" data-layout-ignore />
+    <img class="ec" src="assets/coin.png" alt="" style="width: 190px; left: -70px; top: 110px" data-layout-ignore />
+    <img class="ec" src="assets/coin.png" alt="" style="width: 170px; left: 965px; top: 190px" data-layout-ignore />
+    <img class="ec" src="assets/coin.png" alt="" style="width: 230px; left: -70px; top: 1650px" data-layout-ignore />
+    <img class="ec" src="assets/coin.png" alt="" style="width: 200px; left: 930px; top: 1620px" data-layout-ignore />
     <div id="en-t"><img id="en-a" src="assets/kv-ashal.png" alt="أسهل" /><img id="en-m" src="assets/kv-million.png" alt="مليون" /></div>
-    <div id="en-p">الجائزة الكبرى<img src="assets/kv-number.png" alt="1,000,000 ريال" /><span>و 1,000 فائز كل يوم</span></div>
+    <div id="en-p" class="pl">الجائزة الكبرى<img src="assets/kv-number.png" alt="1,000,000 ريال" /><span id="en-c">مع أكثر من 80,000 جائزة</span></div>
+    <div id="en-w" class="pl"><b dir="ltr">1,000</b><span>فائز كل يوم</span></div>
+    <div id="en-i" class="pl pz"><svg viewBox="0 0 150 122"><g fill="{NAVY}"><rect x="24" y="4" width="50" height="114" rx="11" /><rect x="77" y="4" width="50" height="114" rx="11" /></g><rect x="30" y="10" width="41" height="102" rx="6" fill="{CORAL}" /><rect x="80" y="10" width="41" height="102" rx="6" fill="#f4a08c" /></svg><span dir="ltr">{PHONE}</span></div>
+    <div id="en-g" class="pl pz"><svg viewBox="0 0 210 122"><g stroke="#c98a1e" stroke-width="3" stroke-linejoin="round"><path d="M18 74 H92 L106 116 H4 Z" fill="{GOLD}" /><path d="M118 74 H192 L206 116 H104 Z" fill="{GOLD}" /><path d="M68 24 H142 L156 66 H54 Z" fill="#ffd675" /></g><path d="M78 34 H112 M28 84 H58 M128 84 H158" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8" /></svg>سبائك ذهب</div>
     <div id="en-y"><span>ادّخر</span><b dir="ltr">1,000</b><img src="assets/riyal-coral.png" alt="ريال" /><span>وادخل السحب</span></div>
     <div id="en-l"><img src="assets/d360-logo.png" alt="بنك D360" /></div>
-    <div id="en-g">{"".join(f"<div>{x}</div>" for x in LEGAL)}</div>
+    <div id="en-d">{"".join(f"<div>{x}</div>" for x in LEGAL)}</div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
@@ -270,10 +282,14 @@ ENDC = f"""<template>
     tl.fromTo("#en-a", {{ opacity: 0, x: 260 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }}, 0.12);
     tl.fromTo("#en-m", {{ opacity: 0, scale: 2.2, rotation: -10 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "power4.in" }}, 0.3);
     tl.fromTo("#en-t", {{ y: 0 }}, {{ keyframes: [{{ y: 14, duration: 0.05 }}, {{ y: -8, duration: 0.06 }}, {{ y: 0, duration: 0.08 }}] }}, 0.6);
-    tl.fromTo("#en-p", {{ opacity: 0, y: 90 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }}, 0.85);
-    tl.fromTo("#en-y", {{ opacity: 0, scaleX: 0.3 }}, {{ opacity: 1, scaleX: 1, duration: 0.4, ease: "back.out(1.6)" }}, 1.15);
-    tl.fromTo("#en-l", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }}, 1.4);
-    tl.fromTo("#en-g", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 1.0);
+    tl.fromTo("#en-p", {{ opacity: 0, y: 90 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }}, 0.7);
+    tl.fromTo("#en-c", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }}, 1.0);
+    tl.fromTo("#en-w", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }}, 1.25);
+    tl.fromTo("#en-i", {{ opacity: 0, x: 200 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }}, 1.55);
+    tl.fromTo("#en-g", {{ opacity: 0, x: -200 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }}, 1.7);
+    tl.fromTo("#en-y", {{ opacity: 0, y: 60 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, 1.95);
+    tl.fromTo("#en-l", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }}, 2.05);
+    tl.fromTo("#en-d", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.8);
     tl.fromTo(".ec", {{ opacity: 0, scale: 0, rotation: -90 }}, {{ opacity: 1, scale: 1, rotation: 12, duration: 0.7, stagger: 0.08, ease: "back.out(1.5)" }}, 0.4);
     tl.to(".ec", {{ rotation: 40, y: 26, duration: {END - 1.6}, ease: "none" }}, 1.5);
     window.__timelines["end"] = tl;
@@ -281,7 +297,7 @@ ENDC = f"""<template>
 </template>
 """
 (ROOT / "compositions/end.html").write_text(ENDC)
-snd("whoosh", FILM - .1, 0.35), snd("impact-bass-1", FILM + .57, 0.5), snd("cash", FILM + .75, 0.5)
+snd("whoosh", FILM - .1, 0.35), snd("impact-bass-1", FILM + .57, 0.5), snd("cash", FILM + .7, 0.5), snd("pop", FILM + 1.3, 0.3), snd("pop", FILM + 1.6, 0.25), snd("pop", FILM + 1.75, 0.25)
 
 # ---- framing: push in on whoever has the line. Origin y sits on the head top so faces stay clear of the title bar.
 CAM = [("ask", None, 1.0, 720, 440), ("charger", None, 1.12, 760, 440), ("charger", 20.0, 1.3, 760, 440),
