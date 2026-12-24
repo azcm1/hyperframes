@@ -171,15 +171,12 @@ top("cq", T("cta"), T("cta", 10.95), "مين ما يبي مليون ريال؟")
 clip("cn", T("cta", 7.5), T("cta", 10.9), '<img class="numimg" id="cn-n" src="assets/kv-number.png" alt="1,000,000" />', "low")
 js.append(f'tl.fromTo("#cn-n", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }}, {T("cta", 7.5)});'), leave("#cn-n", T("cta", 10.9)), snd("cash", T("cta", 7.55), 0.45)
 s = T("cta", 10.95)
-clip("co", s, T("cta", 14.0), f'<div class="plate" id="co-p"><div class="amt eq"><span>ادّخر</span><b dir="ltr">1,000</b><span>ريال</span><span id="co-c">= فرصة</span></div><div class="ylw" id="co-y">كل ما زاد رصيدك زادت فرصك</div></div>', "low")
-js.append(f'tl.fromTo("#co-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), js.append(f'tl.fromTo("#co-c", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }}, {s + .4:.3f});'), js.append(f'tl.fromTo("#co-y", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }}, {s + .75:.3f});'), leave("#co-p", T("cta", 14.0)), snd("pop", s, 0.35)
+clip("co", s, T("bye", 31.9), f'<div class="plate" id="co-p"><div class="amt eq"><span>ادّخر</span><b dir="ltr">1,000</b><span>ريال</span><span id="co-c">= فرصة</span></div><div class="ylw" id="co-y">كل ما زاد رصيدك زادت فرصك</div></div>', "low")
+js.append(f'tl.fromTo("#co-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), js.append(f'tl.fromTo("#co-c", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }}, {s + .4:.3f});'), js.append(f'tl.fromTo("#co-y", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }}, {s + .75:.3f});'), leave("#co-p", T("bye", 31.9)), snd("pop", s, 0.35)
 clip("lg2", T("cta", 12.7), E("bye"), logo.format(i="lg2"), "topz")
 js.append(f'tl.fromTo("#lg2-l", {{ opacity: 0, y: -80 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }}, {T("cta", 12.7)});')
 s = T("bye", 29.35)
-clip("cm", s, T("bye", 30.6), '<div id="cm-w"><div class="tag">وفالكم</div><img id="cm-m" src="assets/kv-million.png" alt="المليون" /></div>', "low")
-js.append(f'tl.fromTo("#cm-w", {{ opacity: 0, scale: 0.35, rotation: -8 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.9)" }}, {s:.3f});'), leave("#cm-w", T("bye", 30.6), .12), burst("cc", s + .1, 16, spread=2), snd("cash", s + .05, 0.5)
-clip("by", T("bye", 30.6), E("bye"), '<div class="tag" id="by-t">يعطيكم العافية</div>', "low")
-js.append(f'tl.fromTo("#by-t", {{ opacity: 0, y: 90 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.7)" }}, {T("bye", 30.6)});')
+burst("cc", s + .1, 16, spread=2), snd("cash", s + .05, 0.5)
 
 FX = f"""<template>
   <style>
@@ -209,7 +206,6 @@ FX = f"""<template>
     .logo {{ background: #fff; border-radius: 40px; padding: 18px 40px; box-shadow: 0 14px 34px rgba(110, 35, 18, .3); }}
     .logo img {{ height: 112px; display: block; }}
     .numimg {{ width: 880px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 16px 20px rgba(110, 35, 18, .4)); }}
-    #cm-w {{ text-align: center; }} #cm-m {{ display: block; width: 760px; margin-top: 4px; filter: drop-shadow(0 16px 20px rgba(110, 35, 18, .4)); }}
     .app img {{ height: 150px; }}
     .track {{ width: 560px; height: 34px; border-radius: 17px; background: #f4c3b7; margin-top: 26px; overflow: hidden; }}
     .track i {{ display: block; height: 100%; border-radius: 17px; background: {CORAL}; transform-origin: 100% 50%; }}
@@ -257,7 +253,7 @@ ENDC = f"""<template>
     #en-y img {{ height: 44px; }}
     #en-l {{ position: absolute; left: 80px; top: 1191px; width: 264px; height: 128px; background: #fff; border-radius: 40px; display: flex; align-items: center; justify-content: center; }}
     #en-l img {{ display: block; height: 92px; }}
-    #en-d {{ position: absolute; left: 60px; right: 60px; top: 1338px; color: #fff; font-size: 21px; line-height: 1.62; text-wrap: balance; }}
+    #en-d {{ position: absolute; left: 60px; right: 60px; top: 1338px; color: #fff; font-size: 22px; line-height: 1.68; text-wrap: balance; }}
     .ec {{ position: absolute; }}
   </style>
   <div id="root" data-composition-id="end" data-width="1080" data-height="1920">
