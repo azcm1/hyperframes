@@ -93,16 +93,8 @@ for i, (w, at) in enumerate([("سلسلة مطاعم", 15.6), ("تطبيقات",
     js.append(f'tl.fromTo("#pr{i}-t", {{ opacity: 0, x: {-160 if i else 160} }}, {{ opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }}, {T("projects", at)});')
     leave(f"#pr{i}-t", E("projects")), snd("pop", T("projects", at), 0.25)
 
-# 3 real estate funds, then a VIP trip
-top("a5", T("estate"), E("estate"), "صناديق عقارية", 3)
-s = T("estate", 16.1)
-clip("bld", s, E("estate"), '<div class="plate icon" id="bld-p"><svg viewBox="0 0 420 260" width="420" height="260">' + "".join(
-    f'<g class="bl"><rect x="{x}" y="{260 - h}" width="82" height="{h}" rx="8" fill="{c}" />' + "".join(f'<rect x="{x + 16 + 28 * a}" y="{278 - h + 34 * b}" width="20" height="18" rx="3" fill="#fff" opacity=".85" />' for a in range(2) for b in range((h - 20) // 34)) + "</g>"
-    for x, h, c in [(12, 90, "#f4a08c"), (114, 140, "#f0866f"), (216, 190, CORAL), (318, 240, GOLD)]) + "</svg></div>", "low")
-js.append(f'tl.fromTo("#bld-p", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }}, {s:.3f});')
-js.append(f'tl.fromTo("#bld-p .bl", {{ scaleY: 0, transformOrigin: "50% 100%" }}, {{ scaleY: 1, duration: 0.4, stagger: 0.12, ease: "back.out(1.6)" }}, {s + .1:.3f});'), leave("#bld-p", E("estate"))
-
-top("a3b", T("travel"), E("vip"), "ويسافر VIP", None)
+# 3 a VIP trip
+top("a3b", T("travel"), E("vip"), "يسافر VIP", 3)
 s = T("vip")
 clip("vip", s, E("vip"), '<div class="plate icon" id="vip-p"><svg viewBox="0 0 24 24" width="230" height="230"><g id="plane"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" fill="#ed6d52" /></g></svg><div class="stamp" id="vip-s">VIP</div></div>', "low")
 js.append(f'tl.fromTo("#vip-p", {{ opacity: 0, scale: 0.5 }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }}, {s:.3f});')
@@ -130,13 +122,6 @@ top("a4", T("house"), E("house"), "يشتري بيت", 5)
 s = T("house", 7.45)
 clip("home", s, E("house"), '<div class="plate icon" id="home-p"><svg viewBox="0 0 200 180" width="260" height="234"><path d="M100 12 L190 92 H164 V168 H36 V92 H10 Z" fill="#ed6d52" /><rect x="82" y="108" width="36" height="60" rx="5" fill="#f9de91" /></svg></div>', "low")
 js.append(f'tl.fromTo("#home-p", {{ opacity: 0, y: -240, scaleY: 1.2 }}, {{ opacity: 1, y: 0, scaleY: 1, duration: 0.4, ease: "bounce.out" }}, {s:.3f});'), leave("#home-p", E("house"))
-# the viewer's turn
-top("you", T("bring"), E("bring"), "وأنت؟ وش بتسوي فيها؟")
-clip("vote", T("bring") + .25, E("bring"), '<div class="plate" id="vote-p"><div class="ptitle">أحسن جواب رقم كم؟</div><div class="votes">' + "".join(f'<span class="num v">{i}</span>' for i in range(1, 6)) + '</div><div class="psub">اكتبه بالتعليقات</div></div>', "low")
-js.append(f'tl.fromTo("#vote-p", {{ opacity: 0, y: 120, scale: 0.85 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }}, {T("bring") + .25:.3f});')
-js.append(f'tl.fromTo("#vote-p .v", {{ scale: 0 }}, {{ scale: 1, duration: 0.35, stagger: 0.09, ease: "back.out(2.4)" }}, {T("bring") + .5:.3f});'), leave("#vote-p", E("bring"))
-snd("pop", T("bring") + .5, 0.25)
-
 # do you want the million? everybody says yes
 top("want", T("w1"), T("pitch"), "تبي مليون؟")
 clip("want-n", T("w1"), T("w1", 26.8), '<img class="numimg" id="want-num" src="assets/kv-number.png" alt="1,000,000" />', "low")
@@ -211,9 +196,7 @@ FX = f"""<template>
     .num {{ display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; border-radius: 50%; font-size: 54px; line-height: 1; color: #7a4708; background: radial-gradient(circle at 35% 28%, #ffe9a8, {GOLD} 62%, #d99524); box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .45); }}
     .plate {{ position: relative; background: {PLATE}; border-radius: 46px; padding: 30px 44px 34px; text-align: center; box-shadow: 0 22px 54px rgba(110, 35, 18, .36); }}
     .ptitle {{ font-size: 52px; line-height: 1.5; color: {NAVY}; white-space: nowrap; }}
-    .psub {{ font-size: 40px; line-height: 1.5; color: {CORAL_D}; margin-top: 12px; }}
     .glab {{ display: flex; justify-content: space-between; direction: ltr; font-size: 32px; line-height: 1.5; margin-top: 6px; }}
-    .votes {{ display: flex; gap: 20px; justify-content: center; margin-top: 14px; }}
     .tag {{ display: inline-block; background: {CORAL}; color: #fff; font-size: 72px; line-height: 1.5; padding: 4px 46px 10px; border-radius: 34px; white-space: nowrap; box-shadow: 0 16px 38px rgba(110, 35, 18, .35); }}
     .stamp {{ position: absolute; left: -36px; bottom: -34px; background: {PILL}; color: {CORAL_D}; border: 7px solid {CORAL_D}; font-size: 50px; line-height: 1.5; padding: 0 28px 4px; border-radius: 22px; white-space: nowrap; }}
     .stamp.solo {{ position: static; font-size: 92px; padding: 6px 50px 14px; border-width: 10px; border-radius: 34px; box-shadow: 0 18px 44px rgba(110, 35, 18, .35); }}
@@ -302,9 +285,9 @@ snd("whoosh", FILM - .1, 0.35), snd("impact-bass-1", FILM + .57, 0.5), snd("cash
 
 # ---- framing: push in on whoever has the line. Origin y sits on the head top so faces stay clear of the title bar.
 CAM = [("ask", None, 1.0, 720, 440), ("charger", None, 1.12, 760, 440), ("charger", 20.0, 1.3, 760, 440),
-       ("projects", None, 1.18, 860, 540), ("estate", None, 1.18, 800, 450), ("travel", None, 1.0, 800, 450), ("vip", None, 1.22, 800, 450),
+       ("projects", None, 1.18, 860, 540), ("travel", None, 1.0, 800, 450), ("vip", None, 1.22, 800, 450),
        ("friend1", None, 1.18, 420, 340), ("friend3", None, 1.0, 420, 340), ("friend3", 17.75, 1.16, 420, 340), ("house", None, 1.2, 800, 360),
-       ("bring", None, 1.0, 860, 390),
+      
        ("w1", None, 1.12, 700, 430), ("w2q", None, 1.0, 700, 430), ("w2", None, 1.24, 760, 430), ("w3q", None, 1.0, 420, 340), ("w3", None, 1.22, 420, 340), ("w4", None, 1.24, 860, 540), ("w5", None, 1.0, 700, 370), ("w5", 16.1, 1.2, 760, 370),
        ("pitch", None, 1.08, 420, 520), ("shock", None, 1.16, 860, 540), ("shock", 36.7, 1.32, 880, 540), ("only", None, 1.35, 780, 450), ("2000", None, 1.12, 760, 430), ("2000", 63.75, 1.3, 760, 430),
        ("real", None, 1.0, 700, 430), ("real", 75.25, 1.2, 600, 440), ("load", None, 1.1, 800, 370), ("cta", None, 1.06, 480, 520), ("cta", 10.95, 1.18, 480, 520), ("bye", None, 1.0, 540, 520)]
