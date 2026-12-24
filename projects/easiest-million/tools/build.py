@@ -4,7 +4,6 @@ Beats are written as (segment, second in the source clip), so a graphic stays on
 its word when a cut changes. Run tools/cut.py first, then this.
 """
 import json
-import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -237,7 +236,6 @@ FX = f"""<template>
 (ROOT / "compositions/fx.html").write_text(FX)
 
 LEGAL = json.loads((ROOT / "tools/legal.json").read_text())
-PHONE = os.environ.get("PRIZE_PHONE", "iPhone Duo")
 ENDC = f"""<template>
   <style>
     {FONT}
@@ -252,7 +250,8 @@ ENDC = f"""<template>
     #en-w {{ left: 80px; right: 80px; top: 757px; height: 168px; display: flex; align-items: center; justify-content: center; gap: 26px; white-space: nowrap; }}
     #en-w b {{ font-size: 128px; line-height: 1; color: {CORAL}; }} #en-w span {{ font-size: 64px; line-height: 1.4; }}
     .pz {{ top: 945px; width: 450px; height: 226px; font-size: 46px; line-height: 1.4; white-space: nowrap; }}
-    .pz svg {{ display: block; margin: 16px auto 4px; height: 122px; }}
+    .pz svg {{ display: block; margin: 14px auto 8px; height: 130px; }}
+    .pz img {{ display: block; margin: 10px auto 0; height: 142px; }}
     #en-i {{ right: 80px; }} #en-g {{ left: 80px; }}
     #en-y {{ position: absolute; right: 80px; top: 1191px; width: 636px; height: 128px; border-radius: 64px; background: {PILL}; color: {CORAL_D}; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 45px; white-space: nowrap; }}
     #en-y img {{ height: 44px; }}
@@ -270,7 +269,7 @@ ENDC = f"""<template>
     <div id="en-t"><img id="en-a" src="assets/kv-ashal.png" alt="أسهل" /><img id="en-m" src="assets/kv-million.png" alt="مليون" /></div>
     <div id="en-p" class="pl">الجائزة الكبرى<img src="assets/kv-number.png" alt="1,000,000 ريال" /><span id="en-c">مع أكثر من 80,000 جائزة</span></div>
     <div id="en-w" class="pl"><b dir="ltr">1,000</b><span>فائز كل يوم</span></div>
-    <div id="en-i" class="pl pz"><svg viewBox="0 0 150 122"><g fill="{NAVY}"><rect x="24" y="4" width="50" height="114" rx="11" /><rect x="77" y="4" width="50" height="114" rx="11" /></g><rect x="30" y="10" width="41" height="102" rx="6" fill="{CORAL}" /><rect x="80" y="10" width="41" height="102" rx="6" fill="#f4a08c" /></svg><span dir="ltr">{PHONE}</span></div>
+    <div id="en-i" class="pl pz"><img src="assets/iphone-duo.png" alt="" /><span dir="ltr">iPhone Duo</span></div>
     <div id="en-g" class="pl pz"><svg viewBox="0 0 210 122"><g stroke="#c98a1e" stroke-width="3" stroke-linejoin="round"><path d="M18 74 H92 L106 116 H4 Z" fill="{GOLD}" /><path d="M118 74 H192 L206 116 H104 Z" fill="{GOLD}" /><path d="M68 24 H142 L156 66 H54 Z" fill="#ffd675" /></g><path d="M78 34 H112 M28 84 H58 M128 84 H158" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8" /></svg>سبائك ذهب</div>
     <div id="en-y"><span>ادّخر</span><b dir="ltr">1,000</b><img src="assets/riyal-coral.png" alt="ريال" /><span>وادخل السحب</span></div>
     <div id="en-l"><img src="assets/d360-logo.png" alt="بنك D360" /></div>

@@ -7,3 +7,5 @@ assets/*.proxy.*
 assets/fonts/29LT-Bukra-Bold.otf
 # third-party cash register sound supplied by the client side
 assets/sfx/cash.mp3
+# product photo, not ours to redistribute
+assets/iphone-duo.png
